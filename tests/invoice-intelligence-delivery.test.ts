@@ -115,3 +115,61 @@ test("forwards an original eSLOG 2.0 XML unchanged", () => {
   assert.equal(result.format, "eslog_2_0");
   assert.equal(result.fallback, false);
 });
+
+test("attaches the original PDF/image alongside structured XML delivery", async () => {
+  const { buildOriginalAttachments } = await import("../lib/invoice-intelligence/delivery-format");
+  const pdf = Buffer.from("%PDF-1.4 test").toString("base64");
+  const result = buildOriginalAttachments([
+    { filename: "racun.pdf", mimeType: "application/pdf", originalBase64: pdf },
+    { filename: "racun.pdf", mimeType: "application/pdf", originalBase64: pdf },
+    { filename: "foto", mimeType: "image/jpeg", originalBase64: pdf },
+    { filename: "eslog.xml", mimeType: "application/xml", originalBase64: pdf },
+    { filename: "bulk.pdf", mimeType: "application/pdf", originalBase64: null },
+  ]);
+  assert.deepEqual(result.attachments.map((a) => a.filename), ["racun.pdf", "racun-2.pdf", "foto.jpeg"]);
+  assert.equal(result.attachments[0].contentType, "application/pdf");
+  assert.equal(result.attachments[0].content, pdf);
+  assert.equal(result.skipped, 1);
+});
+
+test("skips originals that would exceed the email size cap", async () => {
+  const { buildOriginalAttachments } = await import("../lib/invoice-intelligence/delivery-format");
+  const big = Buffer.alloc(1000).toString("base64");
+  const result = buildOriginalAttachments([
+    { filename: "a.pdf", mimeType: "application/pdf", originalBase64: big },
+    { filename: "b.pdf", mimeType: "application/pdf", originalBase64: big },
+  ], 1500);
+  assert.equal(result.attachments.length, 1);
+  assert.equal(result.skipped, 1);
+});
+
+test("downloads bulk-upload originals from private storage for structured delivery", async () => {
+  const { loadStoredOriginals } = await import("../lib/invoice-intelligence/stored-originals");
+  const { verifyProviderFileUrl } = await import("../lib/bulk-invoices/provider-file");
+  const pdf = Buffer.from("%PDF-1.4 bulk child");
+  const requested: string[] = [];
+  const fetchImpl = (async (input: string | URL) => {
+    const url = new URL(String(input));
+    requested.push(url.searchParams.get("key") ?? "");
+    assert.equal(verifyProviderFileUrl(url, "s3cret"), url.searchParams.get("key"));
+    return new Response(pdf, { headers: { "content-length": String(pdf.length) } });
+  }) as typeof fetch;
+  const result = await loadStoredOriginals([
+    { filename: "invoice-001.pdf", mimeType: "application/pdf", originalBase64: null, clerkUserId: "user_1", storageObjectKey: "bulk/user_1/jobs/9/invoice-001.pdf" },
+    { filename: "foreign.pdf", mimeType: "application/pdf", originalBase64: null, clerkUserId: "user_1", storageObjectKey: "bulk/user_2/jobs/9/invoice-001.pdf" },
+    { filename: "inline.pdf", mimeType: "application/pdf", originalBase64: "JVBERg==", clerkUserId: "user_1", storageObjectKey: null },
+  ], { secret: "s3cret", fetchImpl, gatewayUrl: "https://gateway.example" });
+  assert.deepEqual(requested, ["bulk/user_1/jobs/9/invoice-001.pdf"]);
+  assert.equal(result[0].originalBase64, pdf.toString("base64"));
+  assert.equal(result[1].originalBase64, null);
+  assert.equal(result[2].originalBase64, "JVBERg==");
+});
+
+test("keeps sending when a stored original cannot be downloaded", async () => {
+  const { loadStoredOriginals } = await import("../lib/invoice-intelligence/stored-originals");
+  const fetchImpl = (async () => new Response("nope", { status: 403 })) as unknown as typeof fetch;
+  const result = await loadStoredOriginals([
+    { filename: "a.pdf", mimeType: "application/pdf", originalBase64: null, clerkUserId: "u", storageObjectKey: "bulk/u/a.pdf" },
+  ], { secret: "s", fetchImpl, gatewayUrl: "https://gateway.example" });
+  assert.equal(result[0].originalBase64, null);
+});
