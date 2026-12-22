@@ -21,7 +21,10 @@ export async function GET() {
            )::int AS "failedDeliveries",
            count(g."id") FILTER (WHERE
              (j."deliveryMode" IN ('email_ocr','split_pdf_email') AND g."deliveryStatus" IN ('pending','sending')) OR
-             (j."deliveryMode" IN ('xml_email','xml_zip_email','api_json') AND d."status"='approved' AND COALESCE(dj."status",'queued') IN ('queued','processing'))
+             (j."deliveryMode" IN ('xml_email','xml_zip_email','api_json') AND d."status"='approved' AND (
+               COALESCE(dj."status",'queued') IN ('queued','processing')
+               OR (dj."status"='failed' AND dj."attempts"<dj."maxAttempts")
+             ))
            )::int AS "pendingDeliveries",
            count(g."id") FILTER (WHERE j."deliveryMode" IN ('xml_email','xml_zip_email','api_json') AND d."status" IS DISTINCT FROM 'approved')::int AS "awaitingApproval"
     FROM "bulkInvoiceJobs" j

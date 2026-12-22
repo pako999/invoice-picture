@@ -27,12 +27,15 @@ export function kickUserInvoiceWork(input: UserInvoiceWork) {
 }
 
 export async function runUserInvoiceWork(input: UserInvoiceWork) {
-  const invoiceIds = uniqueIds(input.invoiceIds);
-  const documentIds = uniqueIds(input.documentIds);
+  const requestedInvoiceIds = uniqueIds(input.invoiceIds);
+  const requestedDocumentIds = uniqueIds(input.documentIds);
   const bulkJobIds = uniqueIds(input.bulkJobIds);
-  if (!invoiceIds.length && !documentIds.length && !bulkJobIds.length) return;
+  if (!requestedInvoiceIds.length && !requestedDocumentIds.length && !bulkJobIds.length) return;
 
   const sql = bulkSql();
+  const invoiceIds = await ownedInvoiceIds(sql, input.userId, requestedInvoiceIds);
+  const documentIds = await ownedDocumentIds(sql, input.userId, requestedDocumentIds);
+  if (!invoiceIds.length && !documentIds.length && !bulkJobIds.length) return;
   if (invoiceIds.length) {
     await recoverStaleUploads(sql, input.userId, invoiceIds);
     for (const invoiceId of invoiceIds) {
@@ -106,6 +109,18 @@ export function bulkJobNeedsKick(job: { stage?: unknown; lockedAt?: unknown; upd
 
 export function documentNeedsKick(status: unknown) {
   return ACTIVE_DOCUMENT_STATUSES.has(String(status ?? ""));
+}
+
+async function ownedInvoiceIds(sql: ReturnType<typeof bulkSql>, userId: string, invoiceIds: number[]) {
+  if (!invoiceIds.length) return [];
+  const rows = await sql`SELECT "id" FROM "invoices" WHERE "clerkUserId"=${userId} AND "id"=ANY(${invoiceIds}::int[])`;
+  return uniqueIds(rows.map((row) => Number(row.id)));
+}
+
+async function ownedDocumentIds(sql: ReturnType<typeof bulkSql>, userId: string, documentIds: number[]) {
+  if (!documentIds.length) return [];
+  const rows = await sql`SELECT "id" FROM "invoiceDocuments" WHERE "clerkUserId"=${userId} AND "id"=ANY(${documentIds}::int[])`;
+  return uniqueIds(rows.map((row) => Number(row.id)));
 }
 
 async function documentIdsForScope(sql: ReturnType<typeof bulkSql>, userId: string, invoiceIds: number[], bulkJobIds: number[]) {

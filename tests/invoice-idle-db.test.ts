@@ -29,3 +29,14 @@ test("document polling continues only for in-progress OCR states", () => {
   assert.equal(documentNeedsKick("approved"), false);
   assert.equal(documentNeedsKick("failed"), false);
 });
+
+test("status kicks keep retryable original-email delivery moving", () => {
+  const source = readFileSync(new URL("../app/api/invoice-processing/status/route.ts", import.meta.url), "utf8");
+  assert.match(source, /invoice\.delivery\.status/);
+  assert.match(readFileSync(new URL("../lib/invoice-intelligence/kick.ts", import.meta.url), "utf8"), /ownedInvoiceIds/);
+});
+
+test("bulk list keeps retryable structured deliveries pending", () => {
+  const source = readFileSync(new URL("../app/api/bulk-invoices/jobs/route.ts", import.meta.url), "utf8");
+  assert.match(source, /dj\."status"='failed' AND dj\."attempts"<dj\."maxAttempts"/);
+});

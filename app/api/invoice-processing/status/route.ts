@@ -109,7 +109,7 @@ function firstWarning(value: string | null) {
   try { const warnings: unknown = JSON.parse(value || "[]"); return Array.isArray(warnings) && typeof warnings[0] === "string" ? warnings[0] : null; } catch { return null; }
 }
 function sessionNeedsKick(snapshot: FlowSnapshot) {
-  return snapshot.invoices.some((invoice) => invoice.status === "pending")
+  return snapshot.invoices.some((invoice) => invoice.status === "pending" || ["queued", "sending", "retrying"].includes(invoice.delivery.status))
     || snapshot.documents.some((document) => documentNeedsKick(document.status) || ["queued", "sending", "retrying"].includes(document.delivery.status))
     || snapshot.batches.some((batch) => !["completed", "failed", "boundary_review", "quota_wait"].includes(batch.stage))
     || snapshot.groups.some((group) => ["pending", "sending"].includes(group.delivery.status) && group.status !== "pending");
