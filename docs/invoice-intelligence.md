@@ -71,9 +71,9 @@ Structured XML can be auto-approved without model confidence when deterministic 
 
 ### Durable asynchronous worker
 
-`invoiceProcessingJobs` is a database-backed durable queue. `/api/cron/process-invoices` runs every 15 minutes on Vercel as a recovery worker and processes a small configurable batch. Jobs are unique per document, locked before work, retried with exponential backoff and capped attempts.
+`invoiceProcessingJobs` is a database-backed durable queue. User uploads start processing immediately, and status polls continue any still-active job. `/api/cron/process-invoices` remains available for a manual recovery run and is not scheduled. Jobs are unique per document, locked before work, retried with exponential backoff and capped attempts.
 
-If OCR is enabled after documents were already stored in `uploaded`, the cron worker backfills those documents into the queue automatically.
+If OCR is enabled after documents were already stored in `uploaded`, `/api/cron/invoice-maintenance` backfills those documents into the queue.
 
 States are exactly:
 
@@ -184,7 +184,7 @@ Set cost values to the actual provider/contract price before relying on monthly 
 1. Add required environment variables in Vercel Production and Preview environments.
 2. Deploy; `drizzle-kit migrate` applies only pending additive migrations before `next build`.
 3. Confirm `/api/health` reports the invoice-reader tables and provider configuration booleans.
-4. Confirm `CRON_SECRET` is configured so `/api/cron/process-invoices` is authorized by Vercel Cron.
+4. Confirm `CRON_SECRET` is configured so `/api/cron/process-invoices` can still be invoked manually.
 5. Test with synthetic/anonymized invoices first.
 6. Run `pnpm test:invoice`.
 7. Run `pnpm check`.

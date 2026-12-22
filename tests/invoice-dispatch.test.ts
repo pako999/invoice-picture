@@ -20,7 +20,7 @@ test("submission schedules only its own document after response, then stops", as
   const tasks: Array<() => Promise<void>> = [], calls: unknown[] = [];
   const mod = loadModule("lib/invoice-intelligence/dispatch.ts", {
     "next/server": { after: (task: () => Promise<void>) => tasks.push(task) },
-    "./processor": { runQueuedInvoiceJobs: (...args: unknown[]) => { calls.push(args); } },
+    "./processor": { runQueuedInvoiceJobs: (...args: unknown[]) => { calls.push(args); return []; } },
     "./delivery": { runQueuedDeliveryJobs: (...args: unknown[]) => { calls.push(args); } },
   });
   mod.dispatchInvoiceProcessing(101); mod.dispatchInvoiceProcessing(202); mod.dispatchInvoiceDelivery(101);
@@ -28,6 +28,23 @@ test("submission schedules only its own document after response, then stops", as
   await Promise.all(tasks.map(task => task()));
   assert.deepEqual(calls, [[1, 101], [1, 202], [1, 101]]);
   assert.equal(tasks.length, 3); // no recurring timers / empty-queue polling
+});
+
+test("deferred document batches keep running on the same user request until they settle", async () => {
+  const calls: unknown[] = [];
+  let remaining = 2;
+  const sleeps: number[] = [];
+  const mod = loadModule("lib/invoice-intelligence/dispatch.ts", {
+    "next/server": { after: () => {} },
+    "./processor": { runQueuedInvoiceJobs: (...args: unknown[]) => {
+      calls.push(args);
+      remaining -= 1;
+      return remaining > 0 ? [{ deferred: true, retryInMs: 1000 }] : [{ ok: true }];
+    } },
+  }, { setTimeout: (resolve: () => void, ms: number) => { sleeps.push(ms); resolve(); } });
+  await mod.runInvoiceProcessingUntilSettled(101, 60_000);
+  assert.deepEqual(calls, [[1, 101], [1, 101]]);
+  assert.deepEqual(sleeps, [1000]);
 });
 
 test("background failures are logged without breaking the accepted upload", async () => {

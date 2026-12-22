@@ -20,7 +20,6 @@ export function InvoiceReviewShortcut({ locale = "sl" }: { locale?: "sl" | "en" 
 
   useEffect(() => {
     let mounted = true;
-    let timer: ReturnType<typeof setInterval> | null = null;
 
     async function load() {
       try {
@@ -34,12 +33,22 @@ export function InvoiceReviewShortcut({ locale = "sl" }: { locale?: "sl" | "en" 
     }
 
     void load();
-    timer = setInterval(() => { void load(); }, 5000);
-    return () => {
-      mounted = false;
-      if (timer) clearInterval(timer);
-    };
+    return () => { mounted = false; };
   }, []);
+
+  const working = (payload?.documents ?? []).some((document) =>
+    document.status === "uploaded" || document.status === "queued" || document.status === "processing",
+  );
+  useEffect(() => {
+    if (!working) return;
+    const timer = setInterval(() => {
+      void fetch("/api/invoice-reader", { cache: "no-store" })
+        .then((res) => res.ok ? res.json() : null)
+        .then((json: ReviewPayload | null) => { if (json) setPayload(json); })
+        .catch(() => {});
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [working]);
 
   const state = useMemo(() => {
     const docs = payload?.documents ?? [];

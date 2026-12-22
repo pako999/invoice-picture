@@ -264,7 +264,7 @@ export async function runQueuedInvoiceJobs(limit = 3, documentId?: number) {
       if (error instanceof DocumentBatchPending) {
         await db.update(invoiceProcessingJobs).set({status:"queued",attempts:job.attempts,lockedAt:null,availableAt:new Date(Date.now()+error.retryInMs),updatedAt:new Date()}).where(eq(invoiceProcessingJobs.id,job.id));
         await db.update(invoiceDocuments).set({status:"queued",validationStatus:"pending",updatedAt:new Date()}).where(eq(invoiceDocuments.id,job.documentId));
-        results.push({jobId:job.id,documentId:job.documentId,ok:false,deferred:true});
+        results.push({jobId:job.id,documentId:job.documentId,ok:false,deferred:true,retryInMs:error.retryInMs});
         continue;
       }
       if (error instanceof OcrCommercialQuotaError) {
@@ -311,7 +311,7 @@ export async function runQueuedInvoiceJobs(limit = 3, documentId?: number) {
           warningsJson: JSON.stringify([messageOf(error)]),
           updatedAt: new Date(),
         }).where(eq(invoiceDocuments.id, job.documentId));
-        results.push({ jobId: job.id, documentId: job.documentId, ok: false, deferred: true, error: messageOf(error) });
+        results.push({ jobId: job.id, documentId: job.documentId, ok: false, deferred: true, retryInMs: delayMinutes * 60_000, error: messageOf(error) });
         break;
       }
 

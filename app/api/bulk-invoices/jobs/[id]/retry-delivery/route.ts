@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { workspaceAuth as auth } from "@/lib/workspace";
 import { bulkSql } from "@/lib/bulk-invoices/service";
+import { dispatchBulkJob } from "@/lib/bulk-invoices/dispatch";
+import { kickUserInvoiceWork } from "@/lib/invoice-intelligence/kick";
+
+export const maxDuration = 300;
 
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const { userId } = await auth();
+  const { userId, getToken } = await auth();
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const jobId = Number((await params).id);
   if (!Number.isInteger(jobId) || jobId <= 0) return NextResponse.json({ error: "Invalid id" }, { status: 400 });
@@ -33,5 +37,8 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
     SET "status"='processing',"stage"='extract',"lockedAt"=NULL,"lastError"=NULL,"completedAt"=NULL,"updatedAt"=now()
     WHERE "id"=${jobId}
   `;
+  const token = await getToken();
+  if (retried.length && token) dispatchBulkJob(jobId, userId, token);
+  if (structuredRetried.length) kickUserInvoiceWork({ userId, token, bulkJobIds: [jobId] });
   return NextResponse.json({ success: true, retried: retried.length + structuredRetried.length });
 }

@@ -35,8 +35,7 @@ export function OcrUsagePanel({ locale = "sl", contained = false }: { locale?: "
       } catch {}
     }
     void load();
-    const timer = setInterval(() => void load(), 30000);
-    return () => { mounted = false; clearInterval(timer); };
+    return () => { mounted = false; };
   }, []);
 
   if (!usage) return null;

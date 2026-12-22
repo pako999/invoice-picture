@@ -28,6 +28,7 @@ import { enqueueExistingPdfAsBulkJob } from "@/lib/bulk-invoices/enqueue-existin
 import { BulkAdmissionError } from "@/lib/bulk-invoices/admission";
 import { queueInvoiceDelivery } from "@/lib/invoice-intelligence/delivery";
 import { processInvoiceDocument } from "@/lib/invoice-intelligence/processor";
+import { documentNeedsKick, kickUserInvoiceWork } from "@/lib/invoice-intelligence/kick";
 import { BULK_PDF_GATEWAY_URL } from "@/lib/bulk-invoices/config";
 
 export const maxDuration = 300;
@@ -47,7 +48,7 @@ const patchSchema = z.object({
 });
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const { userId } = await auth();
+  const { userId, getToken } = await auth();
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const documentId = Number((await params).id);
   if (!Number.isInteger(documentId)) return NextResponse.json({ error: "Invalid id" }, { status: 400 });
@@ -94,6 +95,14 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   const expires = Date.now() + 5 * 60_000;
   const signature = createDocumentSignature(documentId, userId, expires);
   await db.insert(invoiceAuditLogs).values({ documentId, clerkUserId: userId, action: "view", metadataJson: JSON.stringify({ route: "review" }) });
+  if (documentNeedsKick(document.status)) {
+    kickUserInvoiceWork({
+      userId,
+      token: await getToken(),
+      documentIds: [documentId],
+      bulkJobIds: document.bulkJobId == null ? [] : [document.bulkJobId],
+    });
+  }
   return NextResponse.json({
     document: {
       ...document,

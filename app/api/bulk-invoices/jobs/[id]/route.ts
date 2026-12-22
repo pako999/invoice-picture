@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
 import { workspaceAuth as auth } from "@/lib/workspace";
 import { bulkSql } from "@/lib/bulk-invoices/service";
+import { bulkJobNeedsKick, kickUserInvoiceWork } from "@/lib/invoice-intelligence/kick";
+export const maxDuration = 300;
 export async function GET(_req: Request,{params}:{params:Promise<{id:string}>}) {
-  const { userId } = await auth();
+  const { userId, getToken } = await auth();
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const id=Number((await params).id); if(!Number.isInteger(id)) return NextResponse.json({error:"Invalid id"},{status:400});
   const sql=bulkSql();
   const jobs=await sql`
     SELECT "id","filename","byteSize","status","stage","pageCount","ocrNextPage","classifyCursor","rangesJson",
-           "boundaryReviewRequired","totalInvoices","processedInvoices","lastError","createdAt","updatedAt","completedAt","deliveryMode"
+           "boundaryReviewRequired","totalInvoices","processedInvoices","lastError","createdAt","updatedAt","completedAt","deliveryMode","lockedAt"
     FROM "bulkInvoiceJobs" WHERE "id"=${id} AND "clerkUserId"=${userId} LIMIT 1
   `;
   if(!jobs.length)return NextResponse.json({error:"Not found"},{status:404});
@@ -24,8 +26,11 @@ export async function GET(_req: Request,{params}:{params:Promise<{id:string}>}) 
     WHERE g."jobId"=${id} ORDER BY g."groupIndex"
   `;
   const job:any=jobs[0];
+  if (bulkJobNeedsKick(job) || groups.some((group: { deliveryStatus?: string }) => ["pending", "sending"].includes(String(group.deliveryStatus ?? "")) && !["boundary_review", "quota_wait", "failed"].includes(String(job.stage)))) {
+    kickUserInvoiceWork({ userId, token: await getToken(), bulkJobIds: [id] });
+  }
   return NextResponse.json({
-    job:{...job,ranges:parse(job.rangesJson),rangesJson:undefined},
+    job:{...job,ranges:parse(job.rangesJson),rangesJson:undefined,lockedAt:undefined},
     groups
   },{headers:{"Cache-Control":"no-store"}});
 }
