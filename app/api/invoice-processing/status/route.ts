@@ -3,15 +3,18 @@ import { z } from "zod";
 import { workspaceAuth } from "@/lib/workspace";
 import { bulkSql } from "@/lib/bulk-invoices/service";
 import { deliveryState, type FlowSnapshot } from "@/lib/invoice-processing-flow";
+import { documentNeedsKick, kickUserInvoiceWork } from "@/lib/invoice-intelligence/kick";
+
+export const maxDuration = 300;
 
 const ids = z.array(z.number().int().positive()).max(500).default([]);
 const schema = z.object({ invoiceIds: ids, documentIds: ids, bulkJobIds: ids })
   .refine((input) => input.invoiceIds.length + input.documentIds.length + input.bulkJobIds.length > 0);
 
-/** One read-only request per visible upload session; no file bytes or audit writes while polling. */
+/** Status snapshot for a visible upload session. Active jobs continue on this poll. */
 export async function POST(req: NextRequest) {
   const started = performance.now();
-  const { userId } = await workspaceAuth();
+  const { userId, getToken } = await workspaceAuth();
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
     const input = schema.parse(await req.json());
@@ -81,6 +84,15 @@ export async function POST(req: NextRequest) {
       groups: groups.map((row) => ({ jobId: Number(row.jobId), groupIndex: Number(row.groupIndex), documentId: row.documentId == null ? null : Number(row.documentId), status: row.status,
         delivery: deliveryState({ mode: row.mode, target: target(row), sent: row.deliveryStatus === "completed", queueStatus: row.deliveryStatus, error: row.deliveryError }) })),
     };
+    if (sessionNeedsKick(snapshot)) {
+      kickUserInvoiceWork({
+        userId,
+        token: await getToken(),
+        invoiceIds,
+        documentIds: [...documentIds, ...snapshot.documents.map((document) => document.id)],
+        bulkJobIds: batchIds,
+      });
+    }
     return NextResponse.json(snapshot, { headers: { "Cache-Control": "private, no-store", "Server-Timing": `invoice_status;dur=${Math.round(performance.now() - started)}` } });
   } catch (error) {
     if (error instanceof z.ZodError || error instanceof SyntaxError) return NextResponse.json({ error: "Invalid upload session" }, { status: 400 });
@@ -95,4 +107,10 @@ function target(row: Record<string, unknown>) {
 }
 function firstWarning(value: string | null) {
   try { const warnings: unknown = JSON.parse(value || "[]"); return Array.isArray(warnings) && typeof warnings[0] === "string" ? warnings[0] : null; } catch { return null; }
+}
+function sessionNeedsKick(snapshot: FlowSnapshot) {
+  return snapshot.invoices.some((invoice) => invoice.status === "pending" || ["queued", "sending", "retrying"].includes(invoice.delivery.status))
+    || snapshot.documents.some((document) => documentNeedsKick(document.status) || ["queued", "sending", "retrying"].includes(document.delivery.status))
+    || snapshot.batches.some((batch) => !["completed", "failed", "boundary_review", "quota_wait"].includes(batch.stage))
+    || snapshot.groups.some((group) => ["pending", "sending"].includes(group.delivery.status) && group.status !== "pending");
 }

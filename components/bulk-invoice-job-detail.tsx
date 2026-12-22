@@ -29,6 +29,8 @@ type Group = {
   documentFilename: string | null;
   structuredDeliveryStatus: string | null;
   structuredDeliveryError: string | null;
+  structuredDeliveryAttempts?: number | null;
+  structuredDeliveryMaxAttempts?: number | null;
 };
 
 type Job = {
@@ -87,10 +89,15 @@ export function BulkInvoiceJobDetail({ id, locale }: { id: number; locale: Local
   }, [load]);
 
   useEffect(() => {
-    if (!job || ["completed", "failed", "boundary_review", "quota_wait"].includes(job.stage)) return;
+    const retryingDelivery = groups.some((group) =>
+      ["pending", "sending"].includes(group.deliveryStatus)
+      || ["queued", "processing"].includes(group.structuredDeliveryStatus ?? "")
+      || (group.structuredDeliveryStatus === "failed" && Number(group.structuredDeliveryAttempts ?? 0) < Number(group.structuredDeliveryMaxAttempts ?? 0)),
+    );
+    if (!job || ((["completed", "failed", "boundary_review", "quota_wait"].includes(job.stage)) && !retryingDelivery)) return;
     const timer = window.setInterval(() => void load(), 3000);
     return () => window.clearInterval(timer);
-  }, [job, load]);
+  }, [job, groups, load]);
 
   const progress = useMemo(() => {
     if (!job) return 0;

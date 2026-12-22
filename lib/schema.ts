@@ -179,6 +179,7 @@ export const invoiceDocuments = pgTable("invoiceDocuments", {
   checksumIdx: index("invoiceDocuments_checksum_idx").on(t.clerkUserId, t.sha256),
   statusIdx: index("invoiceDocuments_status_idx").on(t.status),
   bulkJobIdx: index("invoiceDocuments_bulk_job_idx").on(t.bulkJobId, t.bulkGroupIndex),
+  sourceInvoiceIdx: index("invoiceDocuments_source_invoice_idx").on(t.sourceInvoiceId),
 }));
 
 export const bulkInvoiceGroups = pgTable("bulkInvoiceGroups", {
@@ -203,6 +204,7 @@ export const bulkInvoiceGroups = pgTable("bulkInvoiceGroups", {
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),
 }, (t) => ({
   groupUnique: uniqueIndex("bulkInvoiceGroups_job_group_unique").on(t.jobId, t.groupIndex),
+  documentIdx: index("bulkInvoiceGroups_document_idx").on(t.documentId),
 }));
 
 export const invoiceLineItems = pgTable("invoiceLineItems", {
@@ -285,6 +287,7 @@ export const invoiceProcessingJobs = pgTable("invoiceProcessingJobs", {
 }, (t) => ({
   documentUnique: uniqueIndex("invoiceProcessingJobs_document_unique").on(t.documentId),
   queueIdx: index("invoiceProcessingJobs_queue_idx").on(t.status, t.availableAt),
+  staleIdx: index("invoiceProcessingJobs_stale_idx").on(t.status, t.lockedAt),
 }));
 
 export const invoiceCorrections = pgTable("invoiceCorrections", {

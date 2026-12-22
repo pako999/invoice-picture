@@ -16,7 +16,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  // Recovery only. User submissions wake their own jobs immediately.
+  // Manual recovery only. This route is not scheduled; user import/poll requests run the queues.
   const sql = bulkSql();
   const [pending] = await sql`SELECT
     EXISTS(SELECT 1 FROM "invoiceProcessingJobs" WHERE "status" IN ('queued','failed') AND "availableAt"<=now() AND "attempts"<"maxAttempts") AS ocr,

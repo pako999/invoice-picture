@@ -73,12 +73,24 @@ export function BulkInvoiceJobList({ locale }: { locale: Locale }) {
     }
 
     void load();
-    const timer = window.setInterval(() => void load(), 5000);
-    return () => {
-      mounted = false;
-      window.clearInterval(timer);
-    };
+    return () => { mounted = false; };
   }, []);
+
+  const hasActiveJob = jobs.some((job) =>
+    !["completed", "failed", "boundary_review", "quota_wait"].includes(job.stage) || job.pendingDeliveries > 0,
+  );
+  useEffect(() => {
+    if (!hasActiveJob) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void fetch("/api/bulk-invoices/jobs", { cache: "no-store" })
+          .then((response) => response.json().catch(() => ({})))
+          .then((body: { jobs?: BulkJob[] }) => { if (Array.isArray(body.jobs)) setJobs(body.jobs); })
+          .catch(() => {});
+      }
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [hasActiveJob]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">

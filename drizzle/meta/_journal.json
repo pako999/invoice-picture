@@ -120,6 +120,13 @@
       "when": 1792729800000,
       "tag": "0017_provider_control",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797919200000,
+      "tag": "0018_idle_queue_indexes",
+      "breakpoints": true
     }
   ]
 }
