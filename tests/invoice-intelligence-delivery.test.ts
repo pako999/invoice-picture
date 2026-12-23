@@ -115,3 +115,15 @@ test("forwards an original eSLOG 2.0 XML unchanged", () => {
   assert.equal(result.format, "eslog_2_0");
   assert.equal(result.fallback, false);
 });
+
+test("attaches the original PDF next to the XML with a matching name", async () => {
+  const { buildOriginalAttachment } = await import("../lib/invoice-intelligence/original-attachment");
+  const pdf = Buffer.from("%PDF-1.7 test").toString("base64");
+  assert.deepEqual(
+    buildOriginalAttachment({ base64: pdf, mimeType: "application/pdf", filename: "scan.pdf", xmlFilename: "2026-00515.eslog.xml" }),
+    { filename: "2026-00515.pdf", content: pdf, contentType: "application/pdf" },
+  );
+  assert.equal(buildOriginalAttachment({ base64: pdf, mimeType: "image/jpg", filename: "foto.jpg", xmlFilename: "R-1.ubl.xml" })?.filename, "R-1.jpg");
+  assert.equal(buildOriginalAttachment({ base64: pdf, mimeType: "application/octet-stream", filename: "racun.PDF", xmlFilename: "R-2.ubl.xml" })?.contentType, "application/pdf");
+  assert.equal(buildOriginalAttachment({ base64: pdf, mimeType: "application/xml", filename: "racun.xml", xmlFilename: "racun.xml" }), null);
+});

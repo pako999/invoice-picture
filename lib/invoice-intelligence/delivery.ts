@@ -9,6 +9,9 @@ import { buildInvoiceApiPayload, resolveXmlDelivery } from "./delivery-format";
 import { getCompanyDeliverySettings, getDeliverySecret } from "./delivery-settings";
 import { createZip } from "@/lib/zip";
 import { dispatchInvoiceDelivery } from "./dispatch";
+import { BULK_PDF_GATEWAY_URL } from "@/lib/bulk-invoices/config";
+import { createProviderFileUrl } from "@/lib/bulk-invoices/provider-file";
+import { buildOriginalAttachment } from "./original-attachment";
 
 export async function queuePendingApprovedDeliveries(limit = 100) {
   const sql = rawDb();
@@ -47,6 +50,42 @@ export async function queuePendingApprovedDeliveries(limit = 100) {
     RETURNING "documentId"
   `;
   return rows.length;
+}
+
+/** One-time catch-up: XML e-mails sent before the original PDF was attached
+ * are sent again, this time with the PDF. A delivery counts as done once its
+ * success audit records `originalAttached`, so each invoice is resent once. */
+export async function resendRecentXmlDeliveriesWithOriginal(days = 7, limit = 50) {
+  const sql = rawDb();
+  const rows = await sql`
+    UPDATE "invoiceDeliveryJobs" j
+    SET "status" = 'queued', "attempts" = 0, "availableAt" = now(),
+        "lockedAt" = NULL, "lastError" = NULL, "updatedAt" = now()
+    WHERE j."id" IN (
+      SELECT j2."id" FROM "invoiceDeliveryJobs" j2
+      JOIN "invoiceDocuments" d ON d."id" = j2."documentId"
+      JOIN "companyDeliverySettings" s
+        ON s."companyId" = d."companyId" AND s."clerkUserId" = d."clerkUserId"
+      WHERE j2."status" = 'completed'
+      AND j2."updatedAt" >= now() - (${Math.max(1, Math.min(30, days))} || ' days')::interval
+      AND d."status" = 'approved'
+      AND (d."originalBase64" IS NOT NULL OR d."storageObjectKey" IS NOT NULL)
+      AND d."mimeType" NOT ILIKE '%xml%'
+      AND s."mode" = 'xml_email'
+      AND NOT EXISTS (
+        SELECT 1 FROM "invoiceAuditLogs" a
+        WHERE a."documentId" = d."id" AND a."action" = 'structured_delivery_success'
+          AND a."metadataJson" LIKE '%"originalAttached"%'
+      )
+      ORDER BY j2."updatedAt" ASC
+      LIMIT ${Math.max(1, Math.min(200, limit))}
+    )
+    RETURNING j."documentId"
+  `;
+  const documentIds = rows.map((row) => Number(row.documentId));
+  const results = [];
+  for (const documentId of documentIds) results.push(...await runQueuedDeliveryJobs(1, documentId));
+  return { requeued: rows.length, sent: results.filter((r) => r.ok).length, failed: results.filter((r) => !r.ok).length };
 }
 
 export async function queueInvoiceDelivery(documentId: number) {
@@ -184,6 +223,10 @@ export async function deliverInvoiceDocument(documentId: number) {
     originalFilename: document.filename,
   });
 
+  // Accounting programs (e.g. e-računi) expect the human-readable invoice next
+  // to the structured XML, so attach the original PDF/image whenever we have it.
+  const original = await loadOriginalAttachment(document, resolved.filename);
+
   const formatLabel = resolved.format === "ubl_2_1" ? "UBL 2.1" : "eSLOG 2.0";
   const fallbackNotice = resolved.format === "eslog_2_0"
     ? "eSLOG 2.0 XML je bil pripravljen iz potrjenih podatkov računa oziroma je bil originalni eSLOG posredovan nespremenjen."
@@ -197,11 +240,16 @@ export async function deliverInvoiceDocument(documentId: number) {
       preheader: "Strukturiran XML račun",
       eyebrow: "Slikaj Račun · XML",
       title: "Strukturiran račun za uvoz",
-      introHtml: `<p style="margin:0">V priponki je <strong>${formatLabel}</strong> XML za uvoz v računovodski sistem.</p>`,
+      introHtml: original
+        ? `<p style="margin:0">V priponki je <strong>${formatLabel}</strong> XML za uvoz v računovodski sistem in originalni račun (${original.contentType === "application/pdf" ? "PDF" : "slika"}).</p>`
+        : `<p style="margin:0">V priponki je <strong>${formatLabel}</strong> XML za uvoz v računovodski sistem.</p>`,
       noticeHtml: fallbackNotice,
     }),
-    attachments: [{ filename: resolved.filename, content: Buffer.from(resolved.xml, "utf8").toString("base64"), contentType: "application/xml" }],
-  }, { idempotencyKey: `invoice-xml/${document.clerkUserId}/${documentId}` });
+    attachments: [
+      { filename: resolved.filename, content: Buffer.from(resolved.xml, "utf8").toString("base64"), contentType: "application/xml; charset=utf-8" },
+      ...(original ? [original] : []),
+    ],
+  }, { idempotencyKey: `invoice-xml-pdf/${document.clerkUserId}/${documentId}` });
   if (result.error) throw new Error(`XML email delivery failed: ${result.error.message}`);
   await markSourceInvoice(documentId, true);
   await audit(documentId, "structured_delivery_success", {
@@ -209,9 +257,30 @@ export async function deliverInvoiceDocument(documentId: number) {
     requestedXmlFormat: settings.xmlFormat,
     xmlFormat: resolved.format,
     fallback: resolved.fallback,
+    originalAttached: Boolean(original),
     to: company.recipientEmail,
   });
   return { mode: settings.mode, xmlFormat: resolved.format, fallback: resolved.fallback };
+}
+
+async function loadOriginalAttachment(document: typeof invoiceDocuments.$inferSelect, xmlFilename: string) {
+  try {
+    if (document.originalBase64) {
+      return buildOriginalAttachment({ base64: document.originalBase64, mimeType: document.mimeType, filename: document.filename, xmlFilename });
+    }
+    // Bulk-split invoices keep their PDF in private storage, not in the DB row.
+    const secret = process.env.BULK_INTERNAL_SECRET;
+    if (document.storageObjectKey && secret) {
+      const response = await fetch(createProviderFileUrl(BULK_PDF_GATEWAY_URL, document.storageObjectKey, secret), { signal: AbortSignal.timeout(30_000) });
+      if (!response.ok) throw new Error(`storage download failed (${response.status})`);
+      const base64 = Buffer.from(await response.arrayBuffer()).toString("base64");
+      return buildOriginalAttachment({ base64, mimeType: "application/pdf", filename: document.filename, xmlFilename });
+    }
+  } catch (error) {
+    // The XML is what the accounting program imports; never block it on the PDF.
+    console.error("structured_delivery_original_attachment_failed", { documentId: document.id, error: error instanceof Error ? error.message : String(error) });
+  }
+  return null;
 }
 
 async function markSourceInvoice(documentId: number, success: boolean, error?: string) {
