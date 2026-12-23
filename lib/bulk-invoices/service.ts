@@ -118,6 +118,8 @@ export type MistralOcrBatchState = {
   pages: Array<{ pageNumber: number; markdown: string; confidence: number | null }>;
   model: string;
   error: string | null;
+  /** Requests the provider reports as completed (used to decide if a cancelled batch did any paid work). */
+  completedRequests?: number;
 };
 
 /**
@@ -220,11 +222,12 @@ export async function pollMistralOcrBatch(args: {
 
   const status = String(raw.status || "").toUpperCase() as MistralOcrBatchState["status"];
   const model = String(raw.model || mistralOcrModel());
+  const completedRequests = Number(raw.completed_requests ?? raw.succeeded_requests ?? 0) || 0;
   if (status === "QUEUED" || status === "RUNNING" || status === "CANCELLATION_REQUESTED") {
-    return { status, pages: [], model, error: null };
+    return { status, pages: [], model, error: null, completedRequests };
   }
   if (status !== "SUCCESS") {
-    return { status, pages: [], model, error: batchError(raw) };
+    return { status, pages: [], model, error: batchError(raw), completedRequests };
   }
 
   let records: unknown[] = Array.isArray(raw.outputs) ? raw.outputs : [];
@@ -252,6 +255,19 @@ export async function pollMistralOcrBatch(args: {
     error: null,
     pages: mapOcrPages(responsePages, args.startPage, args.expectedPageCount),
   };
+}
+
+/** Ask Mistral to cancel a batch that has not started. Best effort: the next poll reports the outcome. */
+export async function cancelMistralBatch(batchId: string) {
+  const apiKey = process.env.MISTRAL_API_KEY;
+  if (!apiKey) throw new Error("MISTRAL_API_KEY is not configured");
+  const response = await tracedMistralFetch(`${BATCH_ENDPOINT}/${encodeURIComponent(batchId)}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}` },
+    signal: AbortSignal.timeout(30_000),
+  }, null, { operation: "batch_cancel", batch_id: batchId });
+  await tracedMistralText(response).catch(() => "");
+  return response.ok;
 }
 
 export async function releaseMistralOcrBatchReservation(args: {

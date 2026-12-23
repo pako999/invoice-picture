@@ -40,11 +40,12 @@ function load(path: string, modules: Record<string, unknown>, globals: Record<st
   return exports;
 }
 
-test("bulk uses the Batch API by default and small packages can opt into real-time", () => {
+test("small bulk packages run in real time by default and large ones use the Batch API", () => {
   const saved = process.env.MISTRAL_BULK_REALTIME_MAX_PAGES;
   try {
     delete process.env.MISTRAL_BULK_REALTIME_MAX_PAGES;
-    for (const count of [1, 25, 32, 50, 500]) assert.equal(useRealtimeBulkProcessing(count), false);
+    for (const count of [1, 2, 25, 32, 50]) assert.equal(useRealtimeBulkProcessing(count), true);
+    for (const count of [51, 500]) assert.equal(useRealtimeBulkProcessing(count), false);
     process.env.MISTRAL_BULK_REALTIME_MAX_PAGES = "50";
     for (const count of [1, 25, 32, 50]) assert.equal(useRealtimeBulkProcessing(count), true);
     for (const count of [0, -1, 51, 500, NaN]) assert.equal(useRealtimeBulkProcessing(count), false);
@@ -52,7 +53,7 @@ test("bulk uses the Batch API by default and small packages can opt into real-ti
     process.env.MISTRAL_BULK_REALTIME_MAX_PAGES = "0";
     assert.equal(useRealtimeBulkProcessing(1), false);
     process.env.MISTRAL_BULK_REALTIME_MAX_PAGES = "invalid";
-    assert.equal(useRealtimeBulkProcessing(32), false);
+    assert.equal(useRealtimeBulkProcessing(32), true);
   } finally {
     if (saved === undefined) delete process.env.MISTRAL_BULK_REALTIME_MAX_PAGES;
     else process.env.MISTRAL_BULK_REALTIME_MAX_PAGES = saved;
@@ -112,6 +113,33 @@ test("large uploads submit a batch and existing small batches are polled, never 
   const collection = ocrRoute({ stage:"ocr",pageCount:1,preferBatch:true });
   assert.equal((await (await collection.invoke()).json()).batch,true);
   assert.deepEqual(collection.calls,["submit"]);
+});
+
+test("a small package's stale queued batch is cancelled and finished in real time", async () => {
+  const cancelled: string[] = [];
+  const queued = ocrRoute({ stage: "ocr", pageCount: 2, ocrBatchId: "stuck", ocrBatchStartPage: 0, ocrBatchPageCount: 2, ocrBatchCreatedAt: new Date(Date.now() - 10 * 60_000) }, {
+    pollMistralOcrBatch: async () => ({ status: "QUEUED", pages: [], completedRequests: 0 }),
+    cancelMistralBatch: async (id: string) => { cancelled.push(id); return true; },
+  });
+  assert.equal((await (await queued.invoke()).json()).status, "QUEUED");
+  assert.deepEqual(cancelled, ["stuck"]);
+  assert.deepEqual(queued.calls, []);
+
+  const fresh = ocrRoute({ stage: "ocr", pageCount: 2, ocrBatchId: "fresh", ocrBatchStartPage: 0, ocrBatchPageCount: 2, ocrBatchCreatedAt: new Date() }, {
+    pollMistralOcrBatch: async () => ({ status: "QUEUED", pages: [], completedRequests: 0 }),
+    cancelMistralBatch: async (id: string) => { cancelled.push(id); return true; },
+  });
+  await fresh.invoke();
+  assert.deepEqual(cancelled, ["stuck"]);
+
+  const done = ocrRoute({ stage: "ocr", pageCount: 2, ocrBatchId: "stuck", ocrBatchStartPage: 0, ocrBatchPageCount: 2, ocrBatchCreatedAt: new Date(Date.now() - 10 * 60_000) }, {
+    pollMistralOcrBatch: async () => ({ status: "CANCELLED", pages: [], completedRequests: 0 }),
+  });
+  const result = await (await done.invoke()).json();
+  assert.equal(result.done, true);
+  assert.equal(result.batch, false);
+  assert.deepEqual(done.calls, ["realtime"]);
+  assert.deepEqual(done.inserts, [0, 1]);
 });
 
 test("terminal provider batch failure stops without submitting another paid job", async () => {

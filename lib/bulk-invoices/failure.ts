@@ -6,7 +6,7 @@ export async function failBulkStage(sql: any, jobId: number, error: unknown, sta
   const [previous] = await sql`SELECT "status","lastError" FROM "bulkInvoiceJobs" WHERE "id"=${jobId} LIMIT 1`;
   if (previous?.status === "failed") return { message, retrying: false, status: 503 };
   const oldError = String(previous?.lastError ?? "");
-  const previousAttempt = Number(oldError.match(/^\\[(?:stage-error|rate-limit):(\\d+)\\]/)?.[1] ?? 0);
+  const previousAttempt = Number(oldError.match(/^\[(?:stage-error|rate-limit):(\d+)\]/)?.[1] ?? 0);
   const retryableProviderRejection = error instanceof ProviderRequestError
     && error.acceptance === "rejected" && error.status === 429 && !error.attemptsExhausted;
   const attempt = previousAttempt + 1;
