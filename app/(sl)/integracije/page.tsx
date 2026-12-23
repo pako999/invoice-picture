@@ -5,7 +5,7 @@ import { Check, ExternalLink, AlertCircle } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "OCR računov in računovodske integracije",
+  title: "Integracija z računovodskim programom in OCR",
   description: "Integracija prejetih računov z računovodskim programom: OCR, email uvoz, UBL, eSLOG in API. Povežite Pošlji račun z Minimax, Birokrat, Pantheon in SAOP.",
   slug: "integracije",
 });
@@ -97,6 +97,13 @@ export default function Integracije() {
             <li><Link href="/blog/minimax-email-uvoz-racunov">Minimax OCR in email uvoz računov</Link></li>
             <li><Link href="/blog/birokrat-ocr-uvoz-racunov">Birokrat OCR in uvoz računov</Link></li>
             <li><Link href="/blog/pantheon-ebooks-ocr-vodnik">Pantheon eBooks OCR</Link></li>
+          </ul>
+
+          <h2>Več o izbiri in povezovanju programov</h2>
+          <ul>
+            <li><Link href="/blog/cloud-racunovodska-integracija-ocr">Cloud računovodska integracija: e-pošta, XML ali API</Link></li>
+            <li><Link href="/blog/racunovodska-programska-oprema-slovenija">Računovodski programi v Sloveniji: pregled in izbira</Link></li>
+            <li><Link href="/blog/spletni-racunovodski-programi-slovenija">Spletni računovodski programi: oblak ali namizje</Link></li>
           </ul>
 
           <h2>Pogosta vprašanja</h2>

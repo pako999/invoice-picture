@@ -5,7 +5,7 @@ import { ArrowRight, Smartphone, Camera, ScanText, Archive, ShieldCheck } from "
 
 export const metadata: Metadata = {
   title: { absolute: "Aplikacija za račune: slikaj in pošlji prejete račune" },
-  description: "Aplikacija za prejete račune: račun slikate s telefonom ali naložite PDF, AI OCR prebere zneske in DDV, vi pa ga pošljete v Minimax, Birokrat ali Pantheon. Brezplačen začetek.",
+  description: "Aplikacija za prejete račune: račun slikate ali naložite PDF, AI OCR prebere zneske in DDV, vi pa ga pošljete v Minimax, Birokrat ali Pantheon. Brezplačno.",
   alternates: { canonical: "/aplikacija-za-racune", languages: { "sl-SI": "/aplikacija-za-racune", "x-default": "/aplikacija-za-racune" } },
   openGraph: {
     title: "Aplikacija za račune z AI OCR – Pošlji račun",

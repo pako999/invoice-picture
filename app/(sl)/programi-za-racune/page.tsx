@@ -124,6 +124,8 @@ export default function ProgramiZaRacunePage() {
           <li><Link href="/blog/birokrat-ocr-uvoz-racunov">Birokrat OCR in uvoz računov</Link></li>
           <li><Link href="/blog/pantheon-ebooks-ocr-vodnik">Pantheon eBooks OCR</Link></li>
           <li><Link href="/blog/pdf-racun-v-xml-eslog">PDF račun v XML eSLOG</Link></li>
+          <li><Link href="/blog/racunovodska-programska-oprema-slovenija">Računovodski programi v Sloveniji: pregled</Link></li>
+          <li><Link href="/blog/spletni-racunovodski-programi-slovenija">Spletni računovodski programi</Link></li>
         </ul>
 
         <h2>Pogosta vprašanja</h2>
