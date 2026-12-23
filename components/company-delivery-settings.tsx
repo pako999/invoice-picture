@@ -30,6 +30,22 @@ export function CompanyDeliverySettings({ companyId, locale }: { companyId: numb
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const [resending, setResending] = useState(false);
+  const [resendResult, setResendResult] = useState("");
+
+  async function resendToday() {
+    setResending(true); setResendResult("");
+    try {
+      const res = await fetch("/api/invoices/resend-xml-with-pdf", { method: "POST" });
+      const body = await res.json().catch(() => ({})) as { requeued?: number; sent?: number; failed?: number; error?: string };
+      if (!res.ok) throw new Error(body.error || "Request failed");
+      setResendResult(body.requeued
+        ? (en ? `Sent again: ${body.sent ?? 0}${body.failed ? `, failed: ${body.failed}` : ""}.` : `Ponovno poslanih: ${body.sent ?? 0}${body.failed ? `, neuspešnih: ${body.failed}` : ""}.`)
+        : (en ? "No invoices from today are missing the PDF." : "Danes ni računov brez PDF-ja."));
+    } catch (e) {
+      setResendResult(e instanceof Error ? e.message : String(e));
+    } finally { setResending(false); }
+  }
 
   useEffect(() => {
     fetch(`/api/companies/${companyId}/delivery`, { cache: "no-store" })
@@ -125,6 +141,13 @@ export function CompanyDeliverySettings({ companyId, locale }: { companyId: numb
         {en ? "For PDF and image invoices, a real eSLOG 2.0 file is generated from the approved data. An original eSLOG XML is forwarded unchanged." : "Za PDF in slikovne račune se iz potrjenih podatkov ustvari pravi eSLOG 2.0. Originalni eSLOG XML se posreduje nespremenjen."}
       </div>
       {mode === "xml_zip_email" && <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-xs leading-relaxed text-blue-900">{en ? "For a multi-invoice PDF, delivery waits until all invoices are approved, then sends one ZIP with a separate XML file for every invoice." : "Pri PDF-ju z več računi dostava počaka, da so vsi računi potrjeni, nato pošlje en ZIP. Vsak račun je v arhivu ločena XML datoteka."}</div>}
+      {mode === "xml_email" && <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <p className="text-xs leading-relaxed text-slate-600">{en ? "The original PDF is now attached to every XML email. Invoices sent today without the PDF can be sent again once." : "Vsak XML e-mail zdaj vsebuje tudi originalni PDF. Današnje račune, ki so šli brez PDF-ja, lahko enkrat ponovno pošljete."}</p>
+        <button type="button" onClick={resendToday} disabled={resending} className="mt-3 rounded-lg border border-blue-600 px-4 py-2 text-xs font-bold text-blue-700 hover:bg-blue-50 disabled:opacity-50">
+          {resending ? (en ? "Sending..." : "Pošiljam...") : (en ? "Resend today's invoices with PDF" : "Ponovno pošlji današnje račune s PDF")}
+        </button>
+        {resendResult && <p className="mt-2 text-xs font-semibold text-slate-700">{resendResult}</p>}
+      </div>}
       <p className="mt-3 text-xs text-slate-500">{mode === "xml_zip_email" ? (en ? "The ZIP is sent to:" : "ZIP se pošlje na:") : (en ? "XML is sent to the company's configured email:" : "XML se pošlje na nastavljen e-mail podjetja:")} <strong>{data?.company.recipientEmail}</strong></p>
     </section>}
 
