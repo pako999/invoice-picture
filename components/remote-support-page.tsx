@@ -410,7 +410,7 @@ export function RemoteSupportPage({ locale }: { locale: Locale }) {
               {t.contactButton}
             </Link>
             <a
-              href="mailto:info@posljiracun.si"
+              href="mailto:info@futurecode.si"
               className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-blue-300/50 px-6 py-3 font-bold text-white transition hover:bg-white/10"
             >
               <Mail className="h-5 w-5" aria-hidden="true" />

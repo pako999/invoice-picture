@@ -28,7 +28,7 @@ export default function Gdpr() {
               <strong>Sport Group d.o.o.</strong><br />
               Osojnikova 4, 2000 Maribor, Slovenija<br />
               ID za DDV: SI72133449<br />
-              Email: <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline">info@posljiracun.si</a><br />
+              Email: <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline">info@futurecode.si</a><br />
               Telefon: +386 41 580 250
             </p>
             <p className="text-slate-700 mt-3">
@@ -139,7 +139,7 @@ export default function Gdpr() {
               <li><strong>Pravica do nediskriminacije pri avtomatiziranem odločanju (čl. 22):</strong> ne uporabljamo avtomatiziranega odločanja, ki bi imelo pravne učinke za vas.</li>
             </ul>
             <p className="text-slate-700 mt-4">
-              Te pravice uveljavljate s pisno zahtevo na <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline">info@posljiracun.si</a>. Odgovorili vam bomo najkasneje v 30 dneh (lahko podaljšano za nadaljnja 2 meseca v zapletenih primerih, o čemer vas obvestimo).
+              Te pravice uveljavljate s pisno zahtevo na <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline">info@futurecode.si</a>. Odgovorili vam bomo najkasneje v 30 dneh (lahko podaljšano za nadaljnja 2 meseca v zapletenih primerih, o čemer vas obvestimo).
             </p>
           </section>
 
@@ -199,7 +199,7 @@ export default function Gdpr() {
               Za vsa vprašanja v zvezi z obdelavo vaših osebnih podatkov nas kontaktirajte:
             </p>
             <p className="text-slate-700 mt-3">
-              Email: <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline">info@posljiracun.si</a><br />
+              Email: <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline">info@futurecode.si</a><br />
               Sport Group d.o.o.<br />
               Osojnikova 4, 2000 Maribor, Slovenija
             </p>

@@ -38,7 +38,7 @@ const COPY = {
     successBody:
       "Vaš uporabniški račun in vsi povezani podatki so bili trajno odstranjeni iz našega sistema.",
     errorTitle: "Napaka pri brisanju",
-    errorBody: "Računa nismo mogli izbrisati. Poskusite znova ali nas kontaktirajte na info@posljiracun.si.",
+    errorBody: "Računa nismo mogli izbrisati. Poskusite znova ali nas kontaktirajte na info@futurecode.si.",
     alternateMethodTitle: "Brisanje iz mobilne aplikacije",
     alternateMethodBody:
       "Račun lahko izbrišete tudi neposredno v mobilni aplikaciji: Nastavitve → Nevarno območje → Izbriši moj račun.",
@@ -72,7 +72,7 @@ const COPY = {
     successBody:
       "Your account and all related data have been permanently removed from our system.",
     errorTitle: "Deletion failed",
-    errorBody: "We couldn't delete the account. Please try again or contact us at info@posljiracun.si.",
+    errorBody: "We couldn't delete the account. Please try again or contact us at info@futurecode.si.",
     alternateMethodTitle: "Delete from the mobile app",
     alternateMethodBody:
       "You can also delete your account directly in the mobile app: Settings → Danger zone → Delete my account.",

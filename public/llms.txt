@@ -6,7 +6,7 @@ Pošlji račun (posljiracun.si) rešuje konkretno težavo slovenskega knjigovods
 
 Pogoj za uporabo: računovodski program, ki podpira sprejemanje računov po emailu z OCR (Minimax, Birokrat, Pantheon, SAOP, E-računi, Metakocka in vsak drug, ki ima ta vmesnik).
 
-Lastništvo: Sport Group d.o.o., Osojnikova 4, 2000 Maribor, Slovenija (ID za DDV: SI72133449). Kontakt: info@posljiracun.si, 041 580 250.
+Lastništvo: Sport Group d.o.o., Osojnikova 4, 2000 Maribor, Slovenija (ID za DDV: SI72133449). Kontakt: info@futurecode.si, 041 580 250.
 
 ## Glavne strani
 
@@ -21,7 +21,7 @@ Lastništvo: Sport Group d.o.o., Osojnikova 4, 2000 Maribor, Slovenija (ID za DD
 - [Pogosta vprašanja](https://www.posljiracun.si/pogosta-vprasanja): 15 odgovorov na najpogostejša vprašanja
 - [Navodila za uporabo](https://www.posljiracun.si/navodila-za-uporabo): podrobna navodila za vsak korak
 - [Pomoč pri nastavitvi](https://www.posljiracun.si/pomoc-pri-nastavitvi): pomoč pri začetni konfiguraciji in povezavi z računovodskim programom
-- [Kontakt](https://www.posljiracun.si/contact): info@posljiracun.si · 041 580 250
+- [Kontakt](https://www.posljiracun.si/contact): info@futurecode.si · 041 580 250
 
 ## Pravno
 

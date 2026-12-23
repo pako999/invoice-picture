@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
 
     const { error: sendError } = await resend.emails.send({
       from,
-      to: "info@posljiracun.si",
+      to: "info@futurecode.si",
       replyTo: data.email,
       subject: subjectLine,
       html: `

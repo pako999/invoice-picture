@@ -54,8 +54,8 @@ export default function Contact() {
             </CardHeader>
             <CardContent>
               <p className="text-sm text-slate-600 mb-3">Write to us at</p>
-              <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline font-medium">
-                info@posljiracun.si
+              <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline font-medium">
+                info@futurecode.si
               </a>
               <p className="text-xs text-slate-500 mt-3">We reply within 24 hours</p>
             </CardContent>
@@ -218,7 +218,7 @@ export default function Contact() {
           </p>
           <div className="text-center">
             <a
-              href="mailto:info@posljiracun.si"
+              href="mailto:info@futurecode.si"
               className="inline-flex items-center justify-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
             >
               Contact business support
