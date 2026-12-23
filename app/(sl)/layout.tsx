@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: slDict.home.metaTitle,
-    template: "%s — Slikaj Račun",
+    template: "%s — Pošlji račun",
   },
   description: slDict.home.metaDescription,
   keywords: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     locale: "sl_SI",
     alternateLocale: ["en_US"],
     url: SITE_URL,
-    siteName: "Slikaj Račun",
+    siteName: "Pošlji račun",
     title: slDict.home.metaTitle,
     description: slDict.home.metaDescription,
   },

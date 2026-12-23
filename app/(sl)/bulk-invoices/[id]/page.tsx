@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { BulkInvoiceJobDetail } from "@/components/bulk-invoice-job-detail";
 
 export const metadata = {
-  title: "Obdelava PDF paketa | Slikaj Račun",
+  title: "Obdelava PDF paketa | Pošlji račun",
   robots: { index: false, follow: false },
 };
 

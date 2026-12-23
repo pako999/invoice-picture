@@ -24,7 +24,7 @@ type Locale = "sl" | "en";
 
 const sl = {
   badge: "Posodobljena navodila",
-  title: "Kako uporabljati Slikaj Račun",
+  title: "Kako uporabljati Pošlji račun",
   intro: "Od fotografije ali PDF-ja do preverjenih podatkov in dostave v računovodski sistem. Izberite preprost OCR e-mail, samodejno razdeljevanje PDF-ja, XML/ZIP ali JSON API.",
   start: "Začni skenirati",
   settings: "Odpri nastavitve",
@@ -112,7 +112,7 @@ const sl = {
 const en = {
   ...sl,
   badge: "Updated guide",
-  title: "How to use Slikaj Račun",
+  title: "How to use Pošlji račun",
   intro: "From a photo or PDF to verified invoice data and delivery into your accounting system. Use simple OCR email, automatic PDF splitting, XML/ZIP or a JSON API.",
   start: "Start scanning",
   settings: "Open settings",

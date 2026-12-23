@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 const faq = [
-  ["What is invoice OCR?", "Invoice OCR converts a PDF or invoice image into structured accounting data. Slikaj Račun extracts key fields, validates them and sends uncertain documents to a review queue."],
+  ["What is invoice OCR?", "Invoice OCR converts a PDF or invoice image into structured accounting data. Pošlji račun extracts key fields, validates them and sends uncertain documents to a review queue."],
   ["Which invoice fields can be extracted?", "Invoice number, issue and due dates, supplier and buyer details, VAT IDs, IBAN, currency, net amount, VAT, gross amount, VAT breakdown and line items are among the supported fields."],
   ["Does it work with Slovenian and English invoices?", "Yes. The workflow is designed for invoices in Slovenian and English and also recognises common international invoice labels."],
   ["Which file formats are supported?", "PDF, JPG, PNG, WEBP and structured XML documents are supported. Structured XML is parsed directly when possible, avoiding unnecessary OCR processing."],
@@ -40,7 +40,7 @@ export default function InvoiceOcrSloveniaPage() {
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Slikaj Račun",
+    name: "Pošlji račun",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     inLanguage: ["sl-SI", "en"],
@@ -68,7 +68,7 @@ export default function InvoiceOcrSloveniaPage() {
         <div className="max-w-4xl">
           <p className="mb-4 text-sm font-bold uppercase tracking-wider text-blue-700">AI invoice OCR for Slovenia</p>
           <h1 className="text-4xl font-black tracking-tight text-slate-950 sm:text-6xl">Invoice OCR and data extraction for Slovenian businesses</h1>
-          <p className="mt-6 text-xl leading-relaxed text-slate-600">Upload an invoice PDF or image. Slikaj Račun extracts accounting fields, validates totals, VAT and IBAN, and prepares the document for approval or automated downstream processing. The OCR workflow supports <strong>Slovenian and English invoices</strong>.</p>
+          <p className="mt-6 text-xl leading-relaxed text-slate-600">Upload an invoice PDF or image. Pošlji račun extracts accounting fields, validates totals, VAT and IBAN, and prepares the document for approval or automated downstream processing. The OCR workflow supports <strong>Slovenian and English invoices</strong>.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/sign-up" className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-6 py-3 font-bold text-white hover:bg-slate-800">Try invoice OCR <ArrowRight className="h-4 w-4" /></Link>
             <Link href="/en/integrations" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 font-bold text-slate-900 hover:bg-slate-50">Accounting integrations</Link>
@@ -89,7 +89,7 @@ export default function InvoiceOcrSloveniaPage() {
         <ul>{fields.map((field) => <li key={field}><CheckCircle2 className="mr-2 inline h-4 w-4 text-emerald-600" />{field}</li>)}</ul>
 
         <h2>From incoming invoice to validated accounting data</h2>
-        <p>Slikaj Račun first checks whether a document already contains structured data. When usable XML or an embedded structured layer exists, it can be used before invoking OCR. Standard PDFs and images go through invoice extraction.</p>
+        <p>Pošlji račun first checks whether a document already contains structured data. When usable XML or an embedded structured layer exists, it can be used before invoking OCR. Standard PDFs and images go through invoice extraction.</p>
         <ol>
           <li><strong>Upload.</strong> Select a company and upload one or multiple invoices.</li>
           <li><strong>Extraction.</strong> Invoice fields are extracted and normalised into one schema.</li>
@@ -103,11 +103,11 @@ export default function InvoiceOcrSloveniaPage() {
         <p>This makes the same incoming-invoice workflow usable for local suppliers and English-language invoices instead of maintaining separate processes.</p>
 
         <h2>Validation matters more than raw OCR text</h2>
-        <p>Invoice automation should not simply copy text from a document. Accounting data needs consistency checks. Slikaj Račun can verify relationships between net, VAT and gross amounts, validate IBAN structure, compare VAT breakdowns with invoice totals and flag possible duplicate invoices.</p>
+        <p>Invoice automation should not simply copy text from a document. Accounting data needs consistency checks. Pošlji račun can verify relationships between net, VAT and gross amounts, validate IBAN structure, compare VAT breakdowns with invoice totals and flag possible duplicate invoices.</p>
         <p>When confidence is not high enough, the invoice is not silently pushed downstream. It is moved to the review interface where the original document and extracted fields are displayed side by side.</p>
 
         <h2>UBL, eSLOG and API delivery</h2>
-        <p>After approval, invoice data can be used in a structured workflow. Slikaj Račun supports forwarding the original document to an accounting import email and structured delivery via <strong>UBL 2.1, eSLOG 2.0 or JSON API</strong>. See the <Link href="/en/integrations">accounting integrations</Link> page for the workflow options.</p>
+        <p>After approval, invoice data can be used in a structured workflow. Pošlji račun supports forwarding the original document to an accounting import email and structured delivery via <strong>UBL 2.1, eSLOG 2.0 or JSON API</strong>. See the <Link href="/en/integrations">accounting integrations</Link> page for the workflow options.</p>
 
         <h2>Invoice OCR for accounting firms</h2>
         <p>Accounting firms can manage multiple client companies from one user account. Each company can have a separate destination email or delivery configuration, reducing the risk of routing an invoice to the wrong client and making bulk document intake easier to standardise.</p>

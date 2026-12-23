@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "GDPR skladnost",
   description:
-    "GDPR izjava o skladnosti aplikacije Slikaj Račun. Upravljavec osebnih podatkov, pravne podlage obdelave, pravice posameznikov, hramba in mednarodni prenosi podatkov.",
+    "GDPR izjava o skladnosti aplikacije Pošlji račun. Upravljavec osebnih podatkov, pravne podlage obdelave, pravice posameznikov, hramba in mednarodni prenosi podatkov.",
   slug: "gdpr",
 });
 

@@ -53,14 +53,14 @@ const en: Dict = {
     company: "Sport Group d.o.o.",
     address: "Osojnikova 4, 2000 Maribor, Slovenia",
     vat: "VAT ID: SI72133449",
-    rights: (year: number) => `© ${year} Slikaj Račun. All rights reserved.`,
+    rights: (year: number) => `© ${year} Pošlji račun. All rights reserved.`,
   },
   trialBanner: {
     daysRemaining: (n: number) => `Free trial: ${n} ${n === 1 ? "day" : "days"} remaining`,
     upgrade: "Upgrade subscription",
   },
   home: {
-    metaTitle: "Invoice OCR & Processing App | Slikaj Račun",
+    metaTitle: "Invoice OCR & Processing App | Pošlji račun",
     metaDescription:
       "Process incoming invoices with AI OCR. Upload a PDF or photo, review extracted details and prepare data for UBL, eSLOG or your accounting workflow.",
     heroBadge: "For Slovenian businesses",
@@ -86,7 +86,7 @@ const en: Dict = {
       "Send invoices straight into your bookkeeping system — no middle step.",
     sectionIntCardTitle: "Universal email gateway",
     sectionIntCardBody:
-      "Every accounting program assigns you an import email address. Slikaj Račun delivers the photo or PDF to that address — the program does the rest.",
+      "Every accounting program assigns you an import email address. Pošlji račun delivers the photo or PDF to that address — the program does the rest.",
     sectionFeaturesTitle: "Everything a Slovenian business needs",
     sectionFeaturesSubtitle: "Built for fast invoice delivery to bookkeeping",
     feature1Title: "Quick capture",

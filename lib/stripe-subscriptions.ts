@@ -51,14 +51,14 @@ async function sendActivation(userId: string, tier: PaidPlan, suppliedEmail?: st
   const result = await getResend().emails.send({
     from: process.env.RESEND_FROM ?? "onboarding@resend.dev",
     to: email,
-    subject: "Vaš paket Slikaj Račun je aktiviran",
+    subject: "Vaš paket Pošlji račun je aktiviran",
     html: brandedEmail({
       preheader: "Plačilo je uspešno in paket je aktiviran",
       eyebrow: "Uspešno plačilo",
       title: "Vaš paket je aktiviran",
       introHtml: `<p style="margin:0">Hvala za plačilo. Paket <strong>${planLabel(tier)}</strong> je aktiviran in ga lahko takoj uporabljate.</p>`,
       noticeHtml: "AI OCR limiti in funkcije paketa so že aktivni.",
-      cta: { label: "Odpri Slikaj Račun", url: "https://www.posljiracun.si/scan" },
+      cta: { label: "Odpri Pošlji račun", url: "https://www.posljiracun.si/scan" },
     }),
   });
   if (result.error) console.error("[stripe] activation email failed", result.error);

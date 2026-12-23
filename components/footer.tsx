@@ -22,11 +22,11 @@ const faqSl = [
   },
   {
     q: "Ali OCR deluje za slovenske in angleške račune?",
-    a: "Da. Slikaj Račun je namenjen slovenskim in angleškim računom ter pogostim mednarodnim oznakam, zato lahko v istem postopku obdelate domače in tuje dobavitelje.",
+    a: "Da. Pošlji račun je namenjen slovenskim in angleškim računom ter pogostim mednarodnim oznakam, zato lahko v istem postopku obdelate domače in tuje dobavitelje.",
   },
   {
     q: "Ali moram zamenjati svoj računovodski program?",
-    a: "Ne. Slikaj Račun dopolnjuje vaš obstoječi računovodski sistem. Za izdajanje in knjiženje še naprej uporabljate svoj program, Slikaj Račun pa poskrbi za zajem, OCR, pregled in dostavo prejetih računov.",
+    a: "Ne. Pošlji račun dopolnjuje vaš obstoječi računovodski sistem. Za izdajanje in knjiženje še naprej uporabljate svoj program, Pošlji račun pa poskrbi za zajem, OCR, pregled in dostavo prejetih računov.",
   },
   {
     q: "Ali deluje z Minimax, Birokrat, Pantheon in drugimi programi?",
@@ -49,11 +49,11 @@ const faqEn = [
   },
   {
     q: "Does invoice OCR work with Slovenian and English invoices?",
-    a: "Yes. Slikaj Račun is designed for Slovenian and English invoices and common international invoice labels, so local and foreign supplier invoices can use the same workflow.",
+    a: "Yes. Pošlji račun is designed for Slovenian and English invoices and common international invoice labels, so local and foreign supplier invoices can use the same workflow.",
   },
   {
     q: "Do I need to replace my accounting software?",
-    a: "No. Slikaj Račun complements the accounting system you already use. Keep your current invoicing and bookkeeping software while Slikaj Račun handles incoming-invoice capture, OCR, review and delivery.",
+    a: "No. Pošlji račun complements the accounting system you already use. Keep your current invoicing and bookkeeping software while Pošlji račun handles incoming-invoice capture, OCR, review and delivery.",
   },
   {
     q: "Does it work with Minimax, Birokrat, Pantheon and other systems?",
@@ -87,8 +87,7 @@ export function Footer() {
     { label: t.productBlog,         href: localeUrl(locale, "blog") },
     ...(locale === "sl"
       ? [
-          { label: "Primerjava programov", href: "/programi-za-racune" },
-          { label: "OCR za prejete račune", href: "/program-za-racune" },
+          { label: "Program za račune", href: "/programi-za-racune" },
           { label: "Aplikacija za skeniranje", href: "/aplikacija-za-racune" },
         ]
       : []),
@@ -161,7 +160,7 @@ export function Footer() {
             <div className="col-span-2 sm:col-span-1">
               <div className="flex items-center gap-2 mb-3">
                 <Logo size={32} />
-                <span className="font-extrabold text-white text-lg tracking-tight">Slikaj Račun</span>
+                <span className="font-extrabold text-white text-lg tracking-tight">Pošlji račun</span>
               </div>
               <p className="text-sm text-slate-400 leading-relaxed">{t.tagline}</p>
               <p className="text-xs text-slate-500 mt-4 leading-relaxed">

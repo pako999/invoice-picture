@@ -1,8 +1,8 @@
-# SlikajRačun
+# Pošlji račun
 
 > Slovenska aplikacija, ki s telefona pošlje papirnat račun na email računovodskega programa z enim klikom. OCR obdelavo izvede program (Minimax, Birokrat, Pantheon, SAOP, E-računi, Metakocka), aplikacija samo posreduje sliko.
 
-SlikajRačun (posljiracun.si) rešuje konkretno težavo slovenskega knjigovodstva: vsak papirnat račun je treba ročno fotografirati, izvoziti, preimenovati in poslati v računovodski program. Naša aplikacija to skrči na 1 klik — fotografiraš in pošlješ. Email naslov za uvoz se nastavi enkrat.
+Pošlji račun (posljiracun.si) rešuje konkretno težavo slovenskega knjigovodstva: vsak papirnat račun je treba ročno fotografirati, izvoziti, preimenovati in poslati v računovodski program. Naša aplikacija to skrči na 1 klik — fotografiraš in pošlješ. Email naslov za uvoz se nastavi enkrat.
 
 Pogoj za uporabo: računovodski program, ki podpira sprejemanje računov po emailu z OCR (Minimax, Birokrat, Pantheon, SAOP, E-računi, Metakocka in vsak drug, ki ima ta vmesnik).
 

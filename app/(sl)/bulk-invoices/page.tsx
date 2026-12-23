@@ -1,7 +1,7 @@
 import { BulkInvoiceJobList } from "@/components/bulk-invoice-job-list";
 
 export const metadata = {
-  title: "PDF paketi računov | Slikaj Račun",
+  title: "PDF paketi računov | Pošlji račun",
   robots: { index: false, follow: false },
 };
 

@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/i18n/config";
 // correct <html lang>.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Stran ni najdena — Slikaj Račun",
+  title: "Stran ni najdena — Pošlji račun",
   robots: { index: false, follow: true },
 };
 

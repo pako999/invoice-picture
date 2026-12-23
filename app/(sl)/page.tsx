@@ -35,7 +35,7 @@ export default function Home() {
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Slikaj Račun",
+    name: "Pošlji račun",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
@@ -77,7 +77,7 @@ export default function Home() {
             <Badge className="mb-4 bg-indigo-100 text-indigo-700 hover:bg-indigo-200 border-0">Integracije</Badge>
             <h2 className="text-4xl sm:text-5xl tracking-tight mb-4 font-bold">Deluje z vašim programom</h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Slikaj Račun z AI OCR prebere podatke iz računa. Original ali pregledane podatke nato pošljete v računovodski proces v formatu, ki ga vaš program podpira.
+              Pošlji račun z AI OCR prebere podatke iz računa. Original ali pregledane podatke nato pošljete v računovodski proces v formatu, ki ga vaš program podpira.
             </p>
             <div className="mt-6 bg-amber-50 border border-amber-200 rounded-lg p-4 text-left max-w-3xl mx-auto">
               <div className="flex gap-3">

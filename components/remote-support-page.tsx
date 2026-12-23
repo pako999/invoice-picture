@@ -23,7 +23,7 @@ type Locale = "sl" | "en";
 const copy = {
   sl: {
     eyebrow: "Varna pomoč na daljavo",
-    title: "Oddaljena pomoč za Slikaj Račun",
+    title: "Oddaljena pomoč za Pošlji račun",
     intro:
       "Če pri nastavitvi ali uporabi potrebujete pomoč, se lahko po predhodnem dogovoru varno povežemo z vašim računalnikom prek programa RustDesk. Ves čas vidite, kaj počnemo, povezavo pa lahko kadarkoli prekinete.",
     download: "Prenesi RustDesk z uradne strani",
@@ -106,7 +106,7 @@ const copy = {
   },
   en: {
     eyebrow: "Secure remote assistance",
-    title: "Remote support for Slikaj Račun",
+    title: "Remote support for Pošlji račun",
     intro:
       "If you need help with setup or use, we can connect to your computer through RustDesk after arranging a support session. You can watch everything we do and end the connection at any time.",
     download: "Download RustDesk from the official website",

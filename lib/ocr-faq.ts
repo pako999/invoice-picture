@@ -3,9 +3,9 @@ import { PLAN_CONFIGS, formatEur } from "@/lib/plans";
 export function ocrFaq(locale: "sl" | "en") {
   const basic = PLAN_CONFIGS.basic, pro = PLAN_CONFIGS.pro;
   const pairs = locale === "sl" ? [
-    ["Kako deluje OCR računov?", "Naložite PDF ali fotografijo, izberete podjetje in način obdelave. Slikaj Račun prebere računovodske podatke, preveri zneske ter omogoča pregled, popravke in dostavo dokumenta oziroma strukturiranih podatkov."],
+    ["Kako deluje OCR računov?", "Naložite PDF ali fotografijo, izberete podjetje in način obdelave. Pošlji račun prebere računovodske podatke, preveri zneske ter omogoča pregled, popravke in dostavo dokumenta oziroma strukturiranih podatkov."],
     ["Ali je skeniranje isto kot OCR?", "Skeniranje ustvari sliko ali PDF. OCR prepozna vsebino, izluščenje pa jo razporedi v polja, kot so dobavitelj, številka računa, datumi, DDV, zneski in postavke."],
-    ["Kdo prebere podatke iz računa?", "Pri načinu AI OCR podatke prebere Slikaj Račun. Če izberete samo pošiljanje originala na uvozni email, lahko nadaljnjo OCR obdelavo izvede vaš računovodski program, če jo podpira."],
+    ["Kdo prebere podatke iz računa?", "Pri načinu AI OCR podatke prebere Pošlji račun. Če izberete samo pošiljanje originala na uvozni email, lahko nadaljnjo OCR obdelavo izvede vaš računovodski program, če jo podpira."],
     ["Ali lahko skeniram račun s telefonom?", "Da. Aplikacija deluje v brskalniku na telefonu. Izberite Fotografiraj ali naložite shranjen PDF oziroma sliko in preverite, da je celoten račun dobro berljiv."],
     ["Katere datoteke so podprte?", "Podprti so PDF, JPG, PNG in WEBP ter uvoz podprtih strukturiranih XML dokumentov. Pri že uporabnih XML podatkih dodatna OCR prepoznava ni potrebna."],
     ["Ali PDF lahko vsebuje več računov?", "Da. PDF paketi predlagajo razdelitev po računih in ohranijo več strani istega računa skupaj. Negotove meje preverite ter popravite pred potrditvijo."],
@@ -19,9 +19,9 @@ export function ocrFaq(locale: "sl" | "en") {
     ["Kje preverim, ali je račun poslan?", "Stanje dokumenta in dostave preverite v arhivu Računi. Pri skupnem PDF-ju odprite še PDF paket: uspešno nalaganje ne pomeni, da sta razdelitev in dostava že zaključeni."],
     ["Ali lahko aplikacijo preizkusim brezplačno?", "Da. Brezplačni paket omogoča 3 račune in 10 OCR strani mesečno za enega uporabnika in eno podjetje. Za večjo kvoto in dodatne funkcije izberite ustrezen plačljivi paket."],
   ] : [
-    ["How does invoice OCR work?", "Upload a PDF or photo, select the company and delivery mode. Slikaj Račun extracts invoice fields, checks calculations and lets you review, correct and deliver the original or structured data."],
+    ["How does invoice OCR work?", "Upload a PDF or photo, select the company and delivery mode. Pošlji račun extracts invoice fields, checks calculations and lets you review, correct and deliver the original or structured data."],
     ["Is scanning the same as invoice OCR?", "Scanning creates an image or PDF. OCR recognises the content, and extraction arranges it into fields such as supplier, invoice number, dates, VAT, totals and items."],
-    ["Who reads the invoice data?", "In AI OCR mode, Slikaj Račun extracts the fields. When you only forward the original to an import email, your accounting software may perform its own OCR if it supports that workflow."],
+    ["Who reads the invoice data?", "In AI OCR mode, Pošlji račun extracts the fields. When you only forward the original to an import email, your accounting software may perform its own OCR if it supports that workflow."],
     ["Can I scan invoices with my phone?", "Yes. Use the app in your phone browser, take a photo or upload an existing PDF or image. Check that the whole invoice is readable."],
     ["Which file formats are supported?", "PDF, JPG, PNG and WEBP are supported, along with supported structured XML imports. Usable structured XML data does not need another OCR pass."],
     ["Can one PDF contain several invoices?", "Yes. PDF batches propose invoice boundaries and keep continuation pages together. Review uncertain boundaries and correct the page ranges before confirming."],

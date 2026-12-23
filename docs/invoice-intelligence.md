@@ -1,4 +1,4 @@
-# SlikajRačun Invoice Intelligence
+# Pošlji račun Invoice Intelligence
 
 ## Existing flow before this upgrade
 
