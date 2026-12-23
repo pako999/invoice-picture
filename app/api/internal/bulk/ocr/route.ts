@@ -11,11 +11,14 @@ import {
  createMistralOcrBatch,
  pollMistralOcrBatch,
  releaseMistralOcrBatchReservation,
+ cancelMistralBatch,
 } from "@/lib/bulk-invoices/service";
 import { OcrCommercialQuotaError } from "@/lib/invoice-intelligence/quota";
 import { useRealtimeBulkProcessing } from "@/lib/bulk-invoices/processing-mode";
 import { measureInvoiceStage } from "@/lib/invoice-intelligence/timing";
 export const maxDuration = 300;
+/** A small package's batch still queued after this long is moved to real-time OCR. */
+const STALE_SMALL_BATCH_MS = 2 * 60_000;
 const schema=z.object({jobId:z.number().int().positive(),documentUrl:z.string().url(),startPage:z.number().int().min(0),batchPages:z.number().int().min(1).max(BULK_OCR_BATCH_PAGES)});
 export async function POST(req:Request){
  if(!verifyBulkInternalSecret(req.headers.get("x-bulk-secret")))return NextResponse.json({error:"Unauthorized"},{status:401});
@@ -27,7 +30,26 @@ export async function POST(req:Request){
   const existingBatchId=typeof job.ocrBatchId==='string'?job.ocrBatchId:'';
   if(existingBatchId.startsWith("submitting:"))throw new ProviderRequestError("Previous Batch OCR submission has unknown completion; review before manually retrying",null,"unknown",0,true);
   const previousBatchError=String(job.lastError??"").startsWith("[batch-failure:")?String(job.lastError):null;
-  const realtime=!existingBatchId&&useRealtimeBulkProcessing(pageCount,Boolean(job.preferBatch));
+  let realtime=!existingBatchId&&useRealtimeBulkProcessing(pageCount,Boolean(job.preferBatch));
+  let polled:Awaited<ReturnType<typeof pollMistralOcrBatch>>|null=null;
+  if(existingBatchId&&useRealtimeBulkProcessing(pageCount,Boolean(job.preferBatch))){
+   // A small package must not wait hours in the provider's batch queue. If its
+   // batch has not started, cancel it and finish the pages in real time.
+   polled=await pollMistralOcrBatch({batchId:existingBatchId,startPage:Number(job.ocrBatchStartPage??start),expectedPageCount:Number(job.ocrBatchPageCount??0)});
+   const createdAt=job.ocrBatchCreatedAt?new Date(job.ocrBatchCreatedAt).getTime():NaN;
+   const ageMs=Number.isFinite(createdAt)?Date.now()-createdAt:Infinity;
+   if(polled.status==='QUEUED'&&ageMs>=STALE_SMALL_BATCH_MS){
+    await cancelMistralBatch(existingBatchId).catch((error)=>console.error("bulk_ocr_batch_cancel_failed",{jobId:data.jobId,error:String(error)}));
+   }
+   if(polled.status==='CANCELLED'&&!polled.completedRequests){
+    const cleared=await sql`UPDATE "bulkInvoiceJobs" SET "ocrBatchId"=NULL,"ocrBatchStartPage"=NULL,"ocrBatchPageCount"=NULL,"ocrBatchCreatedAt"=NULL,"updatedAt"=now()
+     WHERE "id"=${data.jobId} AND "ocrBatchId"=${existingBatchId} RETURNING "id"`;
+    if(!cleared.length)return NextResponse.json({success:true,batchPending:true},{status:202});
+    await releaseMistralOcrBatchReservation({clerkUserId:String(job.clerkUserId),createdAt:Number.isFinite(createdAt)?new Date(createdAt):new Date(),pages:Number(job.ocrBatchPageCount??0)})
+     .catch((error)=>console.error("bulk_ocr_batch_release_failed",{jobId:data.jobId,error:String(error)}));
+    polled=null;realtime=true;
+   }
+  }
   if(!existingBatchId&&!realtime){
    const intent=`submitting:${randomUUID()}`;
    const claim=await sql`UPDATE "bulkInvoiceJobs" SET "ocrBatchId"=${intent},"updatedAt"=now() WHERE "id"=${data.jobId} AND "ocrBatchId" IS NULL RETURNING "id"`;
@@ -42,7 +64,7 @@ export async function POST(req:Request){
   if(batchPageCount<1)throw new Error("Mistral Batch OCR state is missing its page count");
   const out=await measureInvoiceStage("bulk_ocr",{jobId:data.jobId,mode:realtime?"realtime":"batch",startPage:start},async()=>realtime
    ? {...await ocrBulkPages({clerkUserId:String(job.clerkUserId),documentUrl:data.documentUrl,startPage:start,batchPages:data.batchPages,pageCount}),status:"SUCCESS" as const,error:null}
-   : pollMistralOcrBatch({batchId:existingBatchId,startPage:batchStart,expectedPageCount:batchPageCount}));
+   : polled ?? pollMistralOcrBatch({batchId:existingBatchId,startPage:batchStart,expectedPageCount:batchPageCount}));
   if(out.status==='QUEUED'||out.status==='RUNNING'||out.status==='CANCELLATION_REQUESTED'){
    await sql`UPDATE "bulkInvoiceJobs" SET "lockedAt"=NULL,"lastError"=${previousBatchError},"updatedAt"=now() WHERE "id"=${data.jobId}`;
    return NextResponse.json({success:true,batch:true,status:out.status,pages:0,nextPage:start,done:false});
