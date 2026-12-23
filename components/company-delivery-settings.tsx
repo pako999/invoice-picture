@@ -32,18 +32,29 @@ export function CompanyDeliverySettings({ companyId, locale }: { companyId: numb
   const [error, setError] = useState("");
   const [resending, setResending] = useState(false);
   const [resendResult, setResendResult] = useState("");
+  const [todayStatus, setTodayStatus] = useState<{ total: number; withPdf: number; withoutPdf: number; pending: number; failed: Array<{ filename: string; error: string | null }> } | null>(null);
+
+  async function loadTodayStatus() {
+    try {
+      const res = await fetch("/api/invoices/resend-xml-with-pdf", { cache: "no-store" });
+      if (res.ok) setTodayStatus(await res.json());
+    } catch { /* status is informational only */ }
+  }
+
+  useEffect(() => { if (mode === "xml_email") void loadTodayStatus(); }, [mode]);
 
   async function resendToday() {
-    setResending(true); setResendResult("");
+    setResending(true); setResendResult(en ? "Sending..." : "Pošiljam...");
     try {
       const res = await fetch("/api/invoices/resend-xml-with-pdf", { method: "POST" });
-      const body = await res.json().catch(() => ({})) as { requeued?: number; sent?: number; failed?: number; error?: string };
-      if (!res.ok) throw new Error(body.error || "Request failed");
-      setResendResult(body.requeued
-        ? (en ? `Sent again: ${body.sent ?? 0}${body.failed ? `, failed: ${body.failed}` : ""}.` : `Ponovno poslanih: ${body.sent ?? 0}${body.failed ? `, neuspešnih: ${body.failed}` : ""}.`)
+      const body = await res.json().catch(() => ({})) as { requeued?: number; sending?: number; error?: string };
+      if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+      setResendResult(body.sending
+        ? (en ? `Sending ${body.sending} invoice(s) with PDF. The status below refreshes in a few seconds.` : `Pošiljam ${body.sending} račun(ov) s PDF. Stanje spodaj se osveži v nekaj sekundah.`)
         : (en ? "No invoices from today are missing the PDF." : "Danes ni računov brez PDF-ja."));
+      for (const delay of [5000, 15000, 40000]) setTimeout(() => void loadTodayStatus(), delay);
     } catch (e) {
-      setResendResult(e instanceof Error ? e.message : String(e));
+      setResendResult((en ? "Error: " : "Napaka: ") + (e instanceof Error ? e.message : String(e)));
     } finally { setResending(false); }
   }
 
@@ -147,6 +158,10 @@ export function CompanyDeliverySettings({ companyId, locale }: { companyId: numb
           {resending ? (en ? "Sending..." : "Pošiljam...") : (en ? "Resend today's invoices with PDF" : "Ponovno pošlji današnje račune s PDF")}
         </button>
         {resendResult && <p className="mt-2 text-xs font-semibold text-slate-700">{resendResult}</p>}
+        {todayStatus && <div className="mt-3 text-xs leading-relaxed text-slate-600">
+          <p>{en ? "Today" : "Danes"}: <strong>{todayStatus.withPdf}</strong> {en ? "sent with PDF" : "poslanih s PDF"} · <strong>{todayStatus.withoutPdf}</strong> {en ? "without PDF" : "brez PDF"} · <strong>{todayStatus.pending}</strong> {en ? "pending" : "v čakanju"}</p>
+          {todayStatus.failed.map((f, i) => <p key={i} className="mt-1 text-red-700">{f.filename}: {f.error}</p>)}
+        </div>}
       </div>}
       <p className="mt-3 text-xs text-slate-500">{mode === "xml_zip_email" ? (en ? "The ZIP is sent to:" : "ZIP se pošlje na:") : (en ? "XML is sent to the company's configured email:" : "XML se pošlje na nastavljen e-mail podjetja:")} <strong>{data?.company.recipientEmail}</strong></p>
     </section>}

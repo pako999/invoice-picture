@@ -83,10 +83,60 @@ export async function resendTodaysXmlDeliveriesWithOriginal(clerkUserId: string,
     )
     RETURNING j."documentId"
   `;
-  const documentIds = rows.map((row) => Number(row.documentId));
+  // Also pick up today's jobs left queued/failed by an interrupted earlier run.
+  const pending = await sql`
+    SELECT j."documentId" FROM "invoiceDeliveryJobs" j
+    JOIN "invoiceDocuments" d ON d."id" = j."documentId"
+    WHERE d."clerkUserId" = ${clerkUserId}
+      AND j."status" IN ('queued', 'failed') AND j."attempts" < j."maxAttempts"
+      AND j."updatedAt" >= (date_trunc('day', now() AT TIME ZONE 'Europe/Ljubljana') AT TIME ZONE 'Europe/Ljubljana')
+  `;
+  const documentIds = Array.from(new Set([...rows, ...pending].map((row) => Number(row.documentId))));
+  return { requeued: rows.length, documentIds };
+}
+
+/** Send the given queued delivery jobs now, one by one. */
+export async function runDeliveryJobsFor(documentIds: number[]) {
   const results = [];
-  for (const documentId of documentIds) results.push(...await runQueuedDeliveryJobs(1, documentId));
-  return { requeued: rows.length, sent: results.filter((r) => r.ok).length, failed: results.filter((r) => !r.ok).length };
+  for (const documentId of documentIds) {
+    await makeJobAvailableNow(documentId);
+    results.push(...await runQueuedDeliveryJobs(1, documentId));
+  }
+  console.log("xml_pdf_resend_finished", { documents: documentIds.length, sent: results.filter((r) => r.ok).length, failed: results.filter((r) => !r.ok).map((r) => ({ documentId: r.documentId, error: r.error })) });
+  return results;
+}
+
+async function makeJobAvailableNow(documentId: number) {
+  const sql = rawDb();
+  await sql`UPDATE "invoiceDeliveryJobs" SET "availableAt" = now() WHERE "documentId" = ${documentId} AND "status" IN ('queued', 'failed')`;
+}
+
+/** Today's (Europe/Ljubljana) XML e-mail deliveries for a user, with PDF status. */
+export async function todaysXmlDeliveryStatus(clerkUserId: string) {
+  const sql = rawDb();
+  const rows = await sql`
+    SELECT j."documentId", j."status", j."lastError", d."filename",
+      EXISTS (
+        SELECT 1 FROM "invoiceAuditLogs" a
+        WHERE a."documentId" = d."id" AND a."action" = 'structured_delivery_success'
+          AND a."metadataJson" LIKE '%"originalAttached":true%'
+      ) AS "withPdf"
+    FROM "invoiceDeliveryJobs" j
+    JOIN "invoiceDocuments" d ON d."id" = j."documentId"
+    JOIN "companyDeliverySettings" s ON s."companyId" = d."companyId" AND s."clerkUserId" = d."clerkUserId"
+    WHERE d."clerkUserId" = ${clerkUserId} AND s."mode" = 'xml_email'
+      AND j."updatedAt" >= (date_trunc('day', now() AT TIME ZONE 'Europe/Ljubljana') AT TIME ZONE 'Europe/Ljubljana')
+    ORDER BY j."updatedAt" DESC
+    LIMIT 200
+  `;
+  const items = rows.map((r) => ({ documentId: Number(r.documentId), filename: String(r.filename), status: String(r.status), withPdf: Boolean(r.withPdf), error: r.lastError ? String(r.lastError).slice(0, 300) : null }));
+  return {
+    total: items.length,
+    withPdf: items.filter((i) => i.status === "completed" && i.withPdf).length,
+    withoutPdf: items.filter((i) => i.status === "completed" && !i.withPdf).length,
+    pending: items.filter((i) => i.status === "queued" || i.status === "processing").length,
+    failed: items.filter((i) => i.status === "failed"),
+  };
 }
 
 export async function queueInvoiceDelivery(documentId: number) {
