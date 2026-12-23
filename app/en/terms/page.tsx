@@ -118,7 +118,7 @@ export default function Terms() {
             <h2 className="text-2xl mb-4 font-semibold">12. Contact</h2>
             <p className="text-slate-700">For questions about these terms of use, contact us:</p>
             <p className="text-slate-700 mt-3">
-              Email: <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline">info@posljiracun.si</a>
+              Email: <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline">info@futurecode.si</a>
               <br />
               Sport Group d.o.o.<br />
               Osojnikova 4, 2000 Maribor, Slovenia<br />

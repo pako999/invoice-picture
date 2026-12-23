@@ -17,7 +17,7 @@ const organizationJsonLd = {
   legalName: "Sport Group d.o.o.",
   url: SITE_URL,
   logo: `${SITE_URL}/logo-icon.svg`,
-  email: "info@posljiracun.si",
+  email: "info@futurecode.si",
   telephone: "+386 41 580 250",
   address: {
     "@type": "PostalAddress",

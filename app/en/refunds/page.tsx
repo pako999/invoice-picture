@@ -46,7 +46,7 @@ export default function Refunds() {
             <ul className="list-disc list-inside space-y-2 text-slate-700">
               <li>
                 <strong>By email:</strong> write to{" "}
-                <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline">info@posljiracun.si</a>{" "}
+                <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline">info@futurecode.si</a>{" "}
                 with the subject &ldquo;Refund request&rdquo; and include your account email and the reason for the refund.
               </li>
               <li>
@@ -109,7 +109,7 @@ export default function Refunds() {
             <h2 className="text-2xl mb-4 font-semibold">9. Contact</h2>
             <p className="text-slate-700">For refund-related questions, contact us:</p>
             <p className="text-slate-700 mt-3">
-              Email: <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline">info@posljiracun.si</a>
+              Email: <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline">info@futurecode.si</a>
               <br />
               Sport Group d.o.o.<br />
               Osojnikova 4, 2000 Maribor, Slovenia<br />

@@ -46,7 +46,7 @@ export function brandedEmail({
               <td style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:24px 32px;color:#64748b;font-size:12px;line-height:1.7">
                 <strong style="color:#334155">Sport Group d.o.o.</strong><br>
                 Osojnikova ulica 4, 2000 Maribor, Slovenija · ID za DDV: SI72133449<br>
-                <a href="mailto:info@posljiracun.si" style="color:#2563eb;text-decoration:none">info@posljiracun.si</a>
+                <a href="mailto:info@futurecode.si" style="color:#2563eb;text-decoration:none">info@futurecode.si</a>
                 &nbsp;·&nbsp;
                 <a href="https://www.posljiracun.si" style="color:#2563eb;text-decoration:none">www.posljiracun.si</a>
                 <p style="margin:12px 0 0;color:#94a3b8">Sporočilo je bilo poslano samodejno prek storitve Pošlji račun.</p>

@@ -27,7 +27,7 @@ export default function Gdpr() {
               <strong>Sport Group d.o.o.</strong><br />
               Osojnikova 4, 2000 Maribor, Slovenia<br />
               VAT ID: SI72133449<br />
-              Email: <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline">info@posljiracun.si</a><br />
+              Email: <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline">info@futurecode.si</a><br />
               Phone: +386 41 580 250
             </p>
             <p className="text-slate-700 mt-3">
@@ -138,7 +138,7 @@ export default function Gdpr() {
               <li><strong>Right not to be subject to automated decision-making (Art. 22):</strong> we do not use automated decision-making with legal effects.</li>
             </ul>
             <p className="text-slate-700 mt-4">
-              To exercise these rights, write to <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline">info@posljiracun.si</a>. We will respond within 30 days (extendable by a further 2 months in complex cases — we will let you know).
+              To exercise these rights, write to <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline">info@futurecode.si</a>. We will respond within 30 days (extendable by a further 2 months in complex cases — we will let you know).
             </p>
           </section>
 
@@ -198,7 +198,7 @@ export default function Gdpr() {
               For all questions related to the processing of your personal data, contact us:
             </p>
             <p className="text-slate-700 mt-3">
-              Email: <a href="mailto:info@posljiracun.si" className="text-blue-600 hover:underline">info@posljiracun.si</a><br />
+              Email: <a href="mailto:info@futurecode.si" className="text-blue-600 hover:underline">info@futurecode.si</a><br />
               Sport Group d.o.o.<br />
               Osojnikova 4, 2000 Maribor, Slovenia
             </p>

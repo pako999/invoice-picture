@@ -4,7 +4,7 @@
 
 URL: https://www.posljiracun.si
 Lastnik: Sport Group d.o.o., Osojnikova 4, 2000 Maribor, Slovenija (ID za DDV: SI72133449)
-Kontakt: info@posljiracun.si · +386 41 580 250
+Kontakt: info@futurecode.si · +386 41 580 250
 Jezik: slovenščina (sl_SI)
 
 ---
@@ -140,7 +140,7 @@ Kakovost OCR prepoznave je odvisna od računovodskega programa in slike. Boljša
 Trenutno ne. Osnovni paket je cenovno ugoden (6,90 €/mesec) in se lahko odpove kadarkoli.
 
 **Kako dobim podporo, če imam težave?**
-Preko kontaktne strani ali email info@posljiracun.si. Pomagamo pri nastavitvi in reševanju težav.
+Preko kontaktne strani ali email info@futurecode.si. Pomagamo pri nastavitvi in reševanju težav.
 
 ---
 
