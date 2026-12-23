@@ -52,10 +52,10 @@ export async function queuePendingApprovedDeliveries(limit = 100) {
   return rows.length;
 }
 
-/** One-time catch-up: XML e-mails sent before the original PDF was attached
- * are sent again, this time with the PDF. A delivery counts as done once its
+/** Resend a user's XML e-mails from today (Europe/Ljubljana) that went out
+ * before the original PDF was attached. A delivery counts as done once its
  * success audit records `originalAttached`, so each invoice is resent once. */
-export async function resendRecentXmlDeliveriesWithOriginal(days = 7, limit = 50) {
+export async function resendTodaysXmlDeliveriesWithOriginal(clerkUserId: string, limit = 100) {
   const sql = rawDb();
   const rows = await sql`
     UPDATE "invoiceDeliveryJobs" j
@@ -67,7 +67,8 @@ export async function resendRecentXmlDeliveriesWithOriginal(days = 7, limit = 50
       JOIN "companyDeliverySettings" s
         ON s."companyId" = d."companyId" AND s."clerkUserId" = d."clerkUserId"
       WHERE j2."status" = 'completed'
-      AND j2."updatedAt" >= now() - (${Math.max(1, Math.min(30, days))} || ' days')::interval
+      AND d."clerkUserId" = ${clerkUserId}
+      AND j2."updatedAt" >= (date_trunc('day', now() AT TIME ZONE 'Europe/Ljubljana') AT TIME ZONE 'Europe/Ljubljana')
       AND d."status" = 'approved'
       AND (d."originalBase64" IS NOT NULL OR d."storageObjectKey" IS NOT NULL)
       AND d."mimeType" NOT ILIKE '%xml%'
