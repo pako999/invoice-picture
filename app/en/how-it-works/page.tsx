@@ -109,7 +109,7 @@ export default function HowItWorks() {
                 <li>Posts the invoice into your books</li>
               </ul>
               <p className="text-sm text-slate-600">
-                <strong>Important:</strong> Choose AI OCR in Slikaj Račun to extract and review invoice fields here, or forward the original to an accounting import email for processing there. Check which import format your receiving program supports.
+                <strong>Important:</strong> Choose AI OCR in Pošlji račun to extract and review invoice fields here, or forward the original to an accounting import email for processing there. Check which import format your receiving program supports.
               </p>
             </CardContent>
           </Card>

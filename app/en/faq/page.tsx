@@ -35,7 +35,7 @@ export default function FAQ() {
         <div className="text-center mb-16">
           <Badge className="mb-4 bg-purple-100 text-purple-700 hover:bg-purple-200 border-0">FAQ</Badge>
           <h1 className="text-4xl sm:text-5xl tracking-tight mb-6 font-bold">Frequently asked questions about invoice OCR</h1>
-          <p className="text-xl text-slate-600">Answers to the most common questions about Slikaj Račun</p>
+          <p className="text-xl text-slate-600">Answers to the most common questions about Pošlji račun</p>
         </div>
 
         <div className="space-y-4">

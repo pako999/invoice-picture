@@ -16,7 +16,7 @@ export function OcrGuideArticle({ guide, locale = "sl" }: { guide: OcrGuide; loc
         description: en ? post.descriptionEn : post.description, image: [post.coverImage],
         datePublished: post.publishedAt, dateModified: post.updatedAt ?? post.publishedAt,
         inLanguage: en ? "en" : "sl-SI", mainEntityOfPage: url,
-        author: { "@type": "Organization", name: "Slikaj Račun", url: SITE_URL },
+        author: { "@type": "Organization", name: "Pošlji račun", url: SITE_URL },
         publisher: { "@id": `${SITE_URL}#organization` },
       },
       {

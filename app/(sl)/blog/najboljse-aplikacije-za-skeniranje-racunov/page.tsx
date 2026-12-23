@@ -10,7 +10,7 @@ export const metadata = blogMetadata(post, "sl");
 const faq = [
   ["Kaj je najbolj pomembno pri aplikaciji za skeniranje računov?", "Odvisno od cilja. Za arhiv je dovolj kakovosten PDF. Za avtomatizacijo računovodstva potrebujete OCR ekstrakcijo, validacijo podatkov in zanesljiv način dostave v računovodski sistem."],
   ["Ali je scanner aplikacija isto kot OCR računov?", "Ne. Scanner ustvari sliko ali PDF. OCR računov iz dokumenta prebere strukturirane podatke, kot so številka računa, dobavitelj, DDV, IBAN, zneski in postavke."],
-  ["Ali Slikaj Račun podpira slovenske in angleške račune?", "Da. OCR workflow je namenjen slovenskim in angleškim računom ter pogostim mednarodnim oznakam na računih."],
+  ["Ali Pošlji račun podpira slovenske in angleške račune?", "Da. OCR workflow je namenjen slovenskim in angleškim računom ter pogostim mednarodnim oznakam na računih."],
   ["Ali lahko račun po OCR pošljem v računovodski program?", "Da. Original lahko pošljete na uvozni email, potrjene podatke pa vključite v UBL 2.1, eSLOG 2.0 ali JSON API workflow, odvisno od nastavitev in paketa."],
 ];
 
@@ -24,8 +24,8 @@ const articleJsonLd = {
   dateModified: post.updatedAt ?? post.publishedAt,
   inLanguage: "sl-SI",
   keywords: post.keyword,
-  author: { "@type": "Organization", name: "Slikaj Račun" },
-  publisher: { "@type": "Organization", name: "Slikaj Račun", logo: { "@type": "ImageObject", url: "https://www.posljiracun.si/logo-icon.svg" } },
+  author: { "@type": "Organization", name: "Pošlji račun" },
+  publisher: { "@type": "Organization", name: "Pošlji račun", logo: { "@type": "ImageObject", url: "https://www.posljiracun.si/logo-icon.svg" } },
   mainEntityOfPage: `https://www.posljiracun.si/blog/${post.slug}`,
 };
 
@@ -61,8 +61,8 @@ export default function ComparisonBlog() {
             </tbody>
           </table>
 
-          <h2>1. Slikaj Račun: skeniranje + OCR + računovodski workflow</h2>
-          <p>Slikaj Račun je narejen za prejete račune. Uporabnik naloži PDF, fotografijo ali več dokumentov, sistem pa lahko poleg arhiva in pošiljanja izvede tudi lastno OCR ekstrakcijo.</p>
+          <h2>1. Pošlji račun: skeniranje + OCR + računovodski workflow</h2>
+          <p>Pošlji račun je narejen za prejete račune. Uporabnik naloži PDF, fotografijo ali več dokumentov, sistem pa lahko poleg arhiva in pošiljanja izvede tudi lastno OCR ekstrakcijo.</p>
           <p>Med podatki, ki jih sistem prebere, so številka računa, datumi, dobavitelj, kupec, DDV številke, IBAN, neto znesek, DDV, bruto znesek, DDV razčlenitev in postavke. Podprti so slovenski in angleški računi.</p>
           <ul>
             <li>OCR ekstrakcija podatkov iz PDF-ja ali slike,</li>
@@ -95,7 +95,7 @@ export default function ComparisonBlog() {
             <li><strong>Avtomatizacija:</strong> poleg OCR preverite še UBL, eSLOG ali API dostavo.</li>
           </ul>
 
-          <h2>Kako poteka OCR pri Slikaj Račun?</h2>
+          <h2>Kako poteka OCR pri Pošlji račun?</h2>
           <ol>
             <li>Naložite PDF ali fotografijo.</li>
             <li>Sistem prebere in normalizira podatke računa.</li>
@@ -111,7 +111,7 @@ export default function ComparisonBlog() {
           <div className="not-prose mt-10 rounded-2xl bg-slate-950 p-7 text-white">
             <h2 className="text-2xl font-black">Preverite OCR na svojem računu</h2>
             <p className="mt-2 text-slate-300">Namesto da primerjate samo scannerje, naložite pravi račun in preverite, katere podatke lahko sistem uporabi naprej.</p>
-            <Link href="/sign-up" className="mt-5 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-slate-950">Preizkusi Slikaj Račun</Link>
+            <Link href="/sign-up" className="mt-5 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-slate-950">Preizkusi Pošlji račun</Link>
           </div>
         </div>
 

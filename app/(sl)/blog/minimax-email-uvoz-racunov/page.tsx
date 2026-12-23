@@ -17,10 +17,10 @@ const articleJsonLd = {
   dateModified: post.updatedAt ?? post.publishedAt,
   inLanguage: "sl-SI",
   keywords: post.keyword,
-  author: { "@type": "Organization", name: "Slikaj Račun" },
+  author: { "@type": "Organization", name: "Pošlji račun" },
   publisher: {
     "@type": "Organization",
-    name: "Slikaj Račun",
+    name: "Pošlji račun",
     logo: { "@type": "ImageObject", url: "https://www.posljiracun.si/logo-icon.svg" },
   },
   mainEntityOfPage: `https://www.posljiracun.si/blog/${post.slug}`,
@@ -108,7 +108,7 @@ export default function MinimaxBlog() {
 
           <h2>Kako pošljem prvi račun</h2>
           <p>
-            Najlažje s Slikaj Račun aplikacijo:
+            Najlažje s Pošlji račun aplikacijo:
           </p>
           <ol>
             <li>V <Link href="/settings">Nastavitvah aplikacije</Link> vneseš svoj Minimax email naslov.</li>
@@ -164,7 +164,7 @@ export default function MinimaxBlog() {
 
           <h2>Naredi prvi korak</h2>
           <p>
-            Slikaj Račun je brezplačen za prve 3 račune mesečno — dovolj, da preizkusiš kompleten proces. Brez kreditne kartice, brez registracije računovodskega programa pri nas.
+            Pošlji račun je brezplačen za prve 3 račune mesečno — dovolj, da preizkusiš kompleten proces. Brez kreditne kartice, brez registracije računovodskega programa pri nas.
           </p>
           <p>
             <Link

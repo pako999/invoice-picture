@@ -10,7 +10,7 @@ export const metadata = blogMetadata(post, "en");
 const faq = [
   ["What should I look for in an invoice scanner app?", "It depends on the goal. If you only need a clean PDF, a scanner app is enough. If you want accounting automation, look for invoice OCR, field validation and a reliable way to send data into your accounting workflow."],
   ["Is invoice scanning the same as invoice OCR?", "No. Scanning creates an image or PDF. Invoice OCR extracts structured fields such as invoice number, supplier, VAT, IBAN, totals and line items."],
-  ["Does Slikaj Račun support Slovenian and English invoices?", "Yes. The OCR workflow is designed for Slovenian and English invoices and common international invoice terminology."],
+  ["Does Pošlji račun support Slovenian and English invoices?", "Yes. The OCR workflow is designed for Slovenian and English invoices and common international invoice terminology."],
   ["Can OCR data be sent to accounting software?", "Yes. You can forward the original file to an import email or use approved structured data in UBL 2.1, eSLOG 2.0 or JSON API workflows, depending on your configuration and plan."],
 ];
 
@@ -24,8 +24,8 @@ const articleJsonLd = {
   dateModified: post.updatedAt ?? post.publishedAt,
   inLanguage: "en",
   keywords: post.keywordEn,
-  author: { "@type": "Organization", name: "Slikaj Račun" },
-  publisher: { "@type": "Organization", name: "Slikaj Račun", logo: { "@type": "ImageObject", url: "https://www.posljiracun.si/logo-icon.svg" } },
+  author: { "@type": "Organization", name: "Pošlji račun" },
+  publisher: { "@type": "Organization", name: "Pošlji račun", logo: { "@type": "ImageObject", url: "https://www.posljiracun.si/logo-icon.svg" } },
   mainEntityOfPage: `https://www.posljiracun.si/en/blog/${post.slugEn}`,
 };
 
@@ -60,8 +60,8 @@ export default function Page() {
             </tbody>
           </table>
 
-          <h2>1. Slikaj Račun: scanning + invoice OCR + accounting workflow</h2>
-          <p>Slikaj Račun is built for incoming invoices. Users can upload a PDF, photo or multiple documents, then use the same workflow for archiving, forwarding and AI invoice extraction.</p>
+          <h2>1. Pošlji račun: scanning + invoice OCR + accounting workflow</h2>
+          <p>Pošlji račun is built for incoming invoices. Users can upload a PDF, photo or multiple documents, then use the same workflow for archiving, forwarding and AI invoice extraction.</p>
           <p>The system can extract invoice number, dates, supplier and buyer details, VAT IDs, IBAN, net amount, VAT, gross total, VAT breakdown and line items. The workflow supports Slovenian and English invoices.</p>
           <ul>
             <li>invoice data extraction from PDFs and images,</li>
@@ -94,7 +94,7 @@ export default function Page() {
             <li><strong>Need automation:</strong> look for UBL, eSLOG or API delivery in addition to OCR.</li>
           </ul>
 
-          <h2>How the Slikaj Račun OCR workflow works</h2>
+          <h2>How the Pošlji račun OCR workflow works</h2>
           <ol>
             <li>Upload an invoice PDF or image.</li>
             <li>The system extracts and normalises invoice fields.</li>
@@ -110,7 +110,7 @@ export default function Page() {
           <div className="not-prose mt-10 rounded-2xl bg-slate-950 p-7 text-white">
             <h2 className="text-2xl font-black">Test OCR on a real invoice</h2>
             <p className="mt-2 text-slate-300">Instead of comparing scanner apps only, upload an invoice and review which accounting fields can be extracted and validated.</p>
-            <Link href="/sign-up" className="mt-5 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-slate-950">Try Slikaj Račun</Link>
+            <Link href="/sign-up" className="mt-5 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-slate-950">Try Pošlji račun</Link>
           </div>
         </div>
 

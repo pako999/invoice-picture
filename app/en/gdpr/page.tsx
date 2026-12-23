@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "GDPR compliance",
   description:
-    "Slikaj Račun GDPR compliance statement. Data controller, lawful bases for processing, data subject rights, retention, international transfers and security measures.",
+    "Pošlji račun GDPR compliance statement. Data controller, lawful bases for processing, data subject rights, retention, international transfers and security measures.",
   slug: "gdpr",
   locale: "en",
 });

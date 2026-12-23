@@ -17,10 +17,10 @@ const articleJsonLd = {
   dateModified: post.updatedAt ?? post.publishedAt,
   inLanguage: "en",
   keywords: post.keywordEn,
-  author: { "@type": "Organization", name: "Slikaj Račun" },
+  author: { "@type": "Organization", name: "Pošlji račun" },
   publisher: {
     "@type": "Organization",
-    name: "Slikaj Račun",
+    name: "Pošlji račun",
     logo: { "@type": "ImageObject", url: "https://www.posljiracun.si/logo-icon.svg" },
   },
   mainEntityOfPage: `https://www.posljiracun.si/en/blog/${post.slugEn}`,
@@ -97,9 +97,9 @@ export default function Page() {
           </p>
 
           <h2>Step 2: Send your first invoice</h2>
-          <p>With the Slikaj Račun mobile app, the flow is:</p>
+          <p>With the Pošlji račun mobile app, the flow is:</p>
           <ol>
-            <li>Paste your Birokrat email address into <Link href="/en/settings">Slikaj Račun Settings</Link>.</li>
+            <li>Paste your Birokrat email address into <Link href="/en/settings">Pošlji račun Settings</Link>.</li>
             <li>Open <Link href="/en/scan">Scan</Link> and photograph the invoice.</li>
             <li>The app optimises the photo (resize, contrast) and forwards it to Birokrat.</li>
             <li>Within 1–3 minutes a new entry appears in Birokrat under &ldquo;Received invoices&rdquo;.</li>
@@ -140,7 +140,7 @@ export default function Page() {
 
           <h3>Birokrat won&rsquo;t accept the attachment</h3>
           <p>
-            Attachment size is capped at 10 MB. Slikaj Račun automatically compresses photos to a sensible size (typically 500 KB–1 MB), so you&rsquo;ll never hit this in practice.
+            Attachment size is capped at 10 MB. Pošlji račun automatically compresses photos to a sensible size (typically 500 KB–1 MB), so you&rsquo;ll never hit this in practice.
           </p>
 
           <h2>Frequently asked questions</h2>
@@ -167,7 +167,7 @@ export default function Page() {
 
           <h2>Next step</h2>
           <p>
-            With Slikaj Račun you can test the full process for free (3 invoices/month). After configuring the Birokrat email address, send your first photo in under a minute.
+            With Pošlji račun you can test the full process for free (3 invoices/month). After configuring the Birokrat email address, send your first photo in under a minute.
           </p>
           <p>
             <Link

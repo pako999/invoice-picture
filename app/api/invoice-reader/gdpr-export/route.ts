@@ -91,7 +91,7 @@ export async function GET() {
     corrections,
     supplierMappings: mappings,
     auditLog: audits,
-  }, { headers: { "Content-Disposition": "attachment; filename=slikajracun-data-export.json", "Cache-Control": "private, no-store" } });
+  }, { headers: { "Content-Disposition": "attachment; filename=posljiracun-data-export.json", "Cache-Control": "private, no-store" } });
 }
 
 function parse(value: string | null) { if (!value) return null; try { return JSON.parse(value); } catch { return value; } }

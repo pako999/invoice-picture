@@ -53,14 +53,14 @@ const sl = {
     company: "Sport Group d.o.o.",
     address: "Osojnikova 4, 2000 Maribor",
     vat: "ID za DDV: SI72133449",
-    rights: (year: number) => `© ${year} Slikaj Račun. Vse pravice pridržane.`,
+    rights: (year: number) => `© ${year} Pošlji račun. Vse pravice pridržane.`,
   },
   trialBanner: {
     daysRemaining: (n: number) => `Brezplačni preizkus: še ${n} ${pluralDays(n, "sl")}`,
     upgrade: "Nadgradi naročnino",
   },
   home: {
-    metaTitle: "OCR obdelava računov in skeniranje | Slikaj Račun",
+    metaTitle: "OCR obdelava računov in skeniranje | Pošlji račun",
     metaDescription:
       "Obdelajte prejete račune z AI OCR. Fotografirajte račun ali naložite PDF, preverite prepoznane podatke in jih pripravite za UBL, eSLOG ali računovodski program.",
     heroBadge: "Za slovenske podjetnike",
@@ -86,7 +86,7 @@ const sl = {
       "Pošiljaj račune neposredno v svoj knjigovodski sistem — brez vmesnega koraka.",
     sectionIntCardTitle: "Univerzalni email vmesnik",
     sectionIntCardBody:
-      "Vsak računovodski program ti dodeli email naslov za uvoz. Slikaj Račun pošlje sliko ali PDF na ta naslov, program pa naredi vse ostalo.",
+      "Vsak računovodski program ti dodeli email naslov za uvoz. Pošlji račun pošlje sliko ali PDF na ta naslov, program pa naredi vse ostalo.",
     sectionFeaturesTitle: "Vse, kar potrebuje slovensko podjetje",
     sectionFeaturesSubtitle: "Ustvarjeno za hitro pošiljanje računov v računovodstvo",
     feature1Title: "Hitro fotografiranje",

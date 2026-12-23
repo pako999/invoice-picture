@@ -231,7 +231,7 @@ export async function deliverInvoiceDocument(documentId: number) {
     if (documents.some((item) => item.status !== "approved" || !item.approvedJson)) return { mode: settings.mode, waitingForApproval: true };
     const entries=documents.map((item,index)=>{const parsed=normalizedInvoiceSchema.parse(JSON.parse(item.approvedJson!));const resolved=resolveXmlDelivery({format:settings.xmlFormat,invoice:parsed,originalBase64:item.originalBase64,originalMimeType:item.mimeType,originalFilename:item.filename});return{name:`${String(index+1).padStart(3,"0")}-${resolved.filename}`,data:resolved.xml};});
     const zip=createZip(entries);
-    const result=await getResend().emails.send({from:process.env.RESEND_FROM??"onboarding@resend.dev",to:company.recipientEmail,subject:`ZIP e-računov · ${entries.length} računov`,html:brandedEmail({preheader:`${entries.length} strukturiranih računov v ZIP datoteki`,eyebrow:"Slikaj Račun · ZIP",title:"ZIP za skupinski uvoz računov",introHtml:`<p style="margin:0">V priponki je ZIP z <strong>${entries.length} ločenimi XML računi</strong> za skupinski uvoz v E-računi ali drug združljiv računovodski program.</p>`,noticeHtml:"Vsak račun je v ZIP arhivu shranjen kot samostojna UBL/eSLOG XML datoteka."}),attachments:[{filename:`e-racuni-${document.bulkJobId??document.id}.zip`,content:zip.toString("base64"),contentType:"application/zip"}]},{idempotencyKey:`xml-zip/${document.clerkUserId}/${document.bulkJobId??document.id}`});
+    const result=await getResend().emails.send({from:process.env.RESEND_FROM??"onboarding@resend.dev",to:company.recipientEmail,subject:`ZIP e-računov · ${entries.length} računov`,html:brandedEmail({preheader:`${entries.length} strukturiranih računov v ZIP datoteki`,eyebrow:"Pošlji račun · ZIP",title:"ZIP za skupinski uvoz računov",introHtml:`<p style="margin:0">V priponki je ZIP z <strong>${entries.length} ločenimi XML računi</strong> za skupinski uvoz v E-računi ali drug združljiv računovodski program.</p>`,noticeHtml:"Vsak račun je v ZIP arhivu shranjen kot samostojna UBL/eSLOG XML datoteka."}),attachments:[{filename:`e-racuni-${document.bulkJobId??document.id}.zip`,content:zip.toString("base64"),contentType:"application/zip"}]},{idempotencyKey:`xml-zip/${document.clerkUserId}/${document.bulkJobId??document.id}`});
     if(result.error)throw new Error(`XML ZIP email delivery failed: ${result.error.message}`);
     for(const item of documents){await markSourceInvoice(item.id,true);await audit(item.id,"structured_zip_delivery_success",{mode:settings.mode,bulkJobId:document.bulkJobId,invoices:entries.length,to:company.recipientEmail});}
     return {mode:settings.mode,invoices:entries.length};
@@ -281,7 +281,7 @@ export async function deliverInvoiceDocument(documentId: number) {
   const formatLabel = resolved.format === "ubl_2_1" ? "UBL 2.1" : "eSLOG 2.0";
   const fallbackNotice = resolved.format === "eslog_2_0"
     ? "eSLOG 2.0 XML je bil pripravljen iz potrjenih podatkov računa oziroma je bil originalni eSLOG posredovan nespremenjen."
-    : "UBL 2.1 XML je bil pripravljen iz potrjenih podatkov računa. Originalni dokument ostane shranjen v Slikaj Račun.";
+    : "UBL 2.1 XML je bil pripravljen iz potrjenih podatkov računa. Originalni dokument ostane shranjen v Pošlji račun.";
 
   const result = await getResend().emails.send({
     from: process.env.RESEND_FROM ?? "onboarding@resend.dev",
@@ -289,7 +289,7 @@ export async function deliverInvoiceDocument(documentId: number) {
     subject: `Strukturiran račun ${invoice.invoiceNumber || ""}`.trim(),
     html: brandedEmail({
       preheader: "Strukturiran XML račun",
-      eyebrow: "Slikaj Račun · XML",
+      eyebrow: "Pošlji račun · XML",
       title: "Strukturiran račun za uvoz",
       introHtml: original
         ? `<p style="margin:0">V priponki je <strong>${formatLabel}</strong> XML za uvoz v računovodski sistem in originalni račun (${original.contentType === "application/pdf" ? "PDF" : "slika"}).</p>`

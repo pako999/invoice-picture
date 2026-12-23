@@ -35,7 +35,7 @@ export default function HomeEn() {
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Slikaj Račun",
+    name: "Pošlji račun",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
@@ -76,7 +76,7 @@ export default function HomeEn() {
             <Badge className="mb-4 bg-indigo-100 text-indigo-700 hover:bg-indigo-200 border-0">Integrations</Badge>
             <h2 className="text-4xl sm:text-5xl tracking-tight mb-4 font-bold">Works with your accounting program</h2>
             <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Slikaj Račun extracts invoice fields with AI OCR. Send the original or reviewed structured data through an import method supported by your accounting software.
+              Pošlji račun extracts invoice fields with AI OCR. Send the original or reviewed structured data through an import method supported by your accounting software.
             </p>
             <div className="mt-6 bg-amber-50 border border-amber-200 rounded-lg p-4 text-left max-w-3xl mx-auto">
               <div className="flex gap-3">

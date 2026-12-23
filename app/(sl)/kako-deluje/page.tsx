@@ -7,7 +7,7 @@ import { VideoGuide } from "@/components/video-guide";
 
 export const metadata = pageMetadata({
   title: "Kako deluje OCR obdelava računov",
-  description: "Kako deluje Slikaj Račun: naložite PDF ali fotografijo, OCR prebere podatke, sistem preveri DDV, IBAN in zneske, nato račun potrdite in pošljete naprej.",
+  description: "Kako deluje Pošlji račun: naložite PDF ali fotografijo, OCR prebere podatke, sistem preveri DDV, IBAN in zneske, nato račun potrdite in pošljete naprej.",
   slug: "kako-deluje",
 });
 
@@ -18,7 +18,7 @@ export default function KakoDeluje() {
         <div className="mb-16 text-center">
           <Badge className="mb-4 border-0 bg-blue-100 text-blue-700 hover:bg-blue-200">Kako deluje</Badge>
           <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl">Od PDF-ja ali fotografije do preverjenih podatkov računa</h1>
-          <p className="mx-auto max-w-3xl text-xl text-slate-600">Slikaj Račun lahko deluje kot preprost pošiljatelj originalnega dokumenta ali kot AI OCR workflow, ki račun prebere, validira in pripravi za nadaljnjo dostavo.</p>
+          <p className="mx-auto max-w-3xl text-xl text-slate-600">Pošlji račun lahko deluje kot preprost pošiljatelj originalnega dokumenta ali kot AI OCR workflow, ki račun prebere, validira in pripravi za nadaljnjo dostavo.</p>
         </div>
 
         <VideoGuide locale="sl" className="mb-12" />
@@ -41,7 +41,7 @@ export default function KakoDeluje() {
 
           <StepCard number="4" icon={<Send className="h-8 w-8 text-purple-600" />} title="Potrjeni račun pošljete naprej" description="Email, UBL, eSLOG ali API">
             <p>Najenostavneje je originalni PDF ali sliko poslati na uvozni email računovodskega programa. Pri strukturiranem načinu pa se potrjeni podatki lahko pripravijo za UBL 2.1, eSLOG 2.0 ali JSON API dostavo.</p>
-            <p>Na strani <Link href="/integracije" className="font-semibold text-blue-700 hover:underline">integracije z računovodskimi programi</Link> je prikazano, kako se Slikaj Račun vključi v obstoječi računovodski proces.</p>
+            <p>Na strani <Link href="/integracije" className="font-semibold text-blue-700 hover:underline">integracije z računovodskimi programi</Link> je prikazano, kako se Pošlji račun vključi v obstoječi računovodski proces.</p>
           </StepCard>
         </div>
 

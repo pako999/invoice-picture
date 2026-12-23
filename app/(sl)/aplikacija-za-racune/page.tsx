@@ -8,22 +8,22 @@ export const metadata: Metadata = {
   description: "S telefonom skenirajte prejete račune ali naložite PDF. AI OCR prebere podatke, vi jih preverite, nato jih pripravite za UBL, eSLOG ali računovodski program.",
   alternates: { canonical: "/aplikacija-za-racune", languages: { "sl-SI": "/aplikacija-za-racune", "x-default": "/aplikacija-za-racune" } },
   openGraph: {
-    title: "Aplikacija za račune z AI OCR – Slikaj Račun",
+    title: "Aplikacija za račune z AI OCR – Pošlji račun",
     description: "Skeniranje, OCR ekstrakcija, validacija in pošiljanje prejetih računov v računovodski workflow.",
     url: "https://www.posljiracun.si/aplikacija-za-racune",
     type: "website",
     locale: "sl_SI",
-    siteName: "Slikaj Račun",
+    siteName: "Pošlji račun",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: { card: "summary_large_image", images: [DEFAULT_TWITTER_IMAGE] },
 };
 
 const faq = [
-  { q: "Kaj naredi aplikacija za račune Slikaj Račun?", a: "Aplikacija zajame ali sprejme prejeti račun, lahko izvede OCR ekstrakcijo računovodskih podatkov, preveri ključne vrednosti in dokument oziroma potrjene podatke pošlje v nastavljen računovodski workflow." },
+  { q: "Kaj naredi aplikacija za račune Pošlji račun?", a: "Aplikacija zajame ali sprejme prejeti račun, lahko izvede OCR ekstrakcijo računovodskih podatkov, preveri ključne vrednosti in dokument oziroma potrjene podatke pošlje v nastavljen računovodski workflow." },
   { q: "Ali aplikacija zna sama prebrati račun?", a: "Da. Pri OCR obdelavi prebere med drugim številko računa, datume, dobavitelja, DDV številko, IBAN, neto, DDV, bruto znesek in postavke." },
   { q: "Ali aplikacija deluje za slovenske in angleške račune?", a: "Da. OCR workflow je namenjen računom v slovenščini in angleščini ter pogostim mednarodnim oznakam." },
-  { q: "Ali potrebujem nov računovodski program?", a: "Ne. Slikaj Račun dopolnjuje program, ki ga že uporabljate. Original ali potrjene strukturirane podatke pošljete naprej v obstoječi proces." },
+  { q: "Ali potrebujem nov računovodski program?", a: "Ne. Pošlji račun dopolnjuje program, ki ga že uporabljate. Original ali potrjene strukturirane podatke pošljete naprej v obstoječi proces." },
   { q: "Ali lahko naložim več računov?", a: "Da. Aplikacija podpira množični upload več dokumentov in upravljanje več podjetij, odvisno od paketa." },
 ];
 
@@ -36,7 +36,7 @@ export default function AplikacijaZaRacunePage() {
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Slikaj Račun",
+    name: "Pošlji račun",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     inLanguage: ["sl-SI", "en"],
@@ -54,7 +54,7 @@ export default function AplikacijaZaRacunePage() {
           <div className="max-w-4xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-800"><Smartphone className="h-4 w-4" /> Aplikacija za prejete račune</div>
             <h1 className="mb-6 text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl">Aplikacija za račune z OCR: slikaj, preberi in pošlji</h1>
-            <p className="mb-8 text-xl leading-relaxed text-slate-600">Prejeti račun fotografirate ali naložite kot PDF. Slikaj Račun lahko podatke samodejno prebere, jih validira in pripravi za pregled oziroma nadaljnjo dostavo v računovodski program.</p>
+            <p className="mb-8 text-xl leading-relaxed text-slate-600">Prejeti račun fotografirate ali naložite kot PDF. Pošlji račun lahko podatke samodejno prebere, jih validira in pripravi za pregled oziroma nadaljnjo dostavo v računovodski program.</p>
             <div className="flex flex-wrap gap-3">
               <Link href="/sign-up" className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800">Preizkusi aplikacijo <ArrowRight className="h-4 w-4" /></Link>
               <Link href="/ocr-racunov" className="inline-flex items-center rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 hover:bg-slate-50">Kako deluje OCR</Link>
@@ -74,7 +74,7 @@ export default function AplikacijaZaRacunePage() {
 
       <article className="prose prose-slate prose-lg mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
         <h2>Aplikacija za skeniranje računov ni isto kot OCR</h2>
-        <p>Klasična aplikacija za skeniranje dokument spremeni v sliko ali PDF. To je koristno za arhiv, ne reši pa prepisovanja podatkov. Slikaj Račun ima poleg zajema tudi <Link href="/ocr-racunov">OCR računov</Link>, zato lahko iz dokumenta pripravi strukturirane računovodske podatke.</p>
+        <p>Klasična aplikacija za skeniranje dokument spremeni v sliko ali PDF. To je koristno za arhiv, ne reši pa prepisovanja podatkov. Pošlji račun ima poleg zajema tudi <Link href="/ocr-racunov">OCR računov</Link>, zato lahko iz dokumenta pripravi strukturirane računovodske podatke.</p>
 
         <h2>Katere podatke aplikacija prebere?</h2>
         <p>OCR lahko prebere številko računa, datum izdaje, datum storitve, rok plačila, dobavitelja, kupca, davčne številke, IBAN, BIC, sklic, valuto, neto znesek, DDV, bruto znesek, DDV razčlenitev in postavke.</p>
@@ -84,7 +84,7 @@ export default function AplikacijaZaRacunePage() {
         <p>Podjetja v Sloveniji pogosto prejemajo lokalne in tuje račune. Sistem zato podpira slovenske in angleške račune ter običajne računovodske oznake v obeh jezikih.</p>
 
         <h2>Aplikacija za račune in računovodski program</h2>
-        <p>Slikaj Račun ne nadomešča programa za izdajo računov. Za fakturiranje in knjiženje še naprej uporabljate svoj sistem. Slikaj Račun poskrbi za vhodni del: zajem, OCR, pregled in dostavo prejetega računa. Oglejte si <Link href="/integracije">integracije z računovodskimi programi</Link>.</p>
+        <p>Pošlji račun ne nadomešča programa za izdajo računov. Za fakturiranje in knjiženje še naprej uporabljate svoj sistem. Pošlji račun poskrbi za vhodni del: zajem, OCR, pregled in dostavo prejetega računa. Oglejte si <Link href="/integracije">integracije z računovodskimi programi</Link>.</p>
 
         <h2>Originalni email, UBL, eSLOG ali API</h2>
         <p>Najenostavneje je originalni PDF ali sliko poslati na uvozni email. Pri strukturiranem workflowu pa je mogoče potrjene podatke uporabiti za UBL 2.1, eSLOG 2.0 ali JSON API dostavo.</p>

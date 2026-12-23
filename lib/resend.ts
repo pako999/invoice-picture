@@ -58,7 +58,7 @@ export async function sendInvoiceEmail({
       preheader: subject,
       eyebrow: "Nov dokument",
       title: escapeHtml(subject),
-      introHtml: "<p style=\"margin:0\">V priponki je račun, poslan prek aplikacije Slikaj Račun.</p>",
+      introHtml: "<p style=\"margin:0\">V priponki je račun, poslan prek aplikacije Pošlji račun.</p>",
       contentHtml: `${noteBlock}<div style="margin-top:20px"><img src="cid:invoice" alt="Predogled računa" style="display:block;width:100%;max-width:560px;border-radius:12px;border:1px solid #e5e7eb" /></div>`,
     }),
     attachments: [{ filename, content: imageBase64, contentType: mime }],

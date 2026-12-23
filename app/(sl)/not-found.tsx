@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Home } from "lucide-react";
 
 export const metadata = {
-  title: { absolute: "Stran ni najdena — Slikaj Račun" },
+  title: { absolute: "Stran ni najdena — Pošlji račun" },
   robots: { index: false, follow: true },
 };
 

@@ -13,14 +13,14 @@ export const metadata: Metadata = {
     url: "https://www.posljiracun.si/programi-za-racune",
     type: "article",
     locale: "sl_SI",
-    siteName: "Slikaj Račun",
+    siteName: "Pošlji račun",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: { card: "summary_large_image", images: [DEFAULT_TWITTER_IMAGE] },
 };
 
 const rows = [
-  ["Slikaj Račun", "Prejeti računi, OCR in pošiljanje", "Da – lastna OCR ekstrakcija + email", "Da", "Podjetja in računovodski servisi"],
+  ["Pošlji račun", "Prejeti računi, OCR in pošiljanje", "Da – lastna OCR ekstrakcija + email", "Da", "Podjetja in računovodski servisi"],
   ["Minimax", "Računovodstvo in izdaja računov", "Da", "Odvisno od paketa", "Mala in srednja podjetja"],
   ["Birokrat", "Poslovanje in računovodstvo", "Da", "Odvisno od paketa", "Podjetja in računovodstva"],
   ["Pantheon", "ERP in računovodstvo", "Da – eBooks OCR", "Da", "Podjetja z zahtevnejšimi procesi"],
@@ -31,9 +31,9 @@ const rows = [
 
 const faq = [
   ["Kateri program za račune potrebujem?", "Če izdajate račune, potrebujete fakturirni ali računovodski program. Če želite avtomatsko zajeti in obdelati prejete račune, potrebujete OCR oziroma vhodni dokumentni workflow. Pogosto uporabljate obe vrsti rešitve skupaj."],
-  ["Ali Slikaj Račun izdaja račune?", "Ne. Slikaj Račun je namenjen zajemu, OCR ekstrakciji, preverjanju in pošiljanju prejetih računov. Za izdajo izhodnih računov še naprej uporabljate svoj računovodski ali fakturirni program."],
-  ["Kaj je OCR računov?", "OCR računov prebere podatke iz PDF-ja ali slike računa. Slikaj Račun zna med drugim prebrati številko računa, datume, dobavitelja, DDV, IBAN, zneske in postavke ter podatke validirati pred nadaljnjo uporabo."],
-  ["Kateri programi se lahko povežejo s Slikaj Račun?", "Najpogostejši so Minimax, Birokrat, Pantheon, SAOP, E-računi in Metakocka. Originalni dokument lahko pošljete na njihov uvozni email, potrjene strukturirane podatke pa je mogoče vključiti tudi v UBL, eSLOG ali API workflow."],
+  ["Ali Pošlji račun izdaja račune?", "Ne. Pošlji račun je namenjen zajemu, OCR ekstrakciji, preverjanju in pošiljanju prejetih računov. Za izdajo izhodnih računov še naprej uporabljate svoj računovodski ali fakturirni program."],
+  ["Kaj je OCR računov?", "OCR računov prebere podatke iz PDF-ja ali slike računa. Pošlji račun zna med drugim prebrati številko računa, datume, dobavitelja, DDV, IBAN, zneske in postavke ter podatke validirati pred nadaljnjo uporabo."],
+  ["Kateri programi se lahko povežejo s Pošlji račun?", "Najpogostejši so Minimax, Birokrat, Pantheon, SAOP, E-računi in Metakocka. Originalni dokument lahko pošljete na njihov uvozni email, potrjene strukturirane podatke pa je mogoče vključiti tudi v UBL, eSLOG ali API workflow."],
 ];
 
 export default function ProgramiZaRacunePage() {
@@ -74,10 +74,10 @@ export default function ProgramiZaRacunePage() {
       <article className="prose prose-slate prose-lg mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
         <h2>1. Program za izdajanje računov</h2>
         <p>Če morate ustvarjati ponudbe, predračune in izhodne račune, potrebujete klasičen fakturirni ali računovodski program. Med pogostimi slovenskimi rešitvami so Minimax, Birokrat, Pantheon, SAOP, E-računi in Metakocka.</p>
-        <p><strong>Slikaj Račun ni program za izdajanje računov.</strong> Namenjen je drugi strani procesa: prejetim računom, njihovemu zajemu, OCR ekstrakciji in dostavi v računovodski workflow.</p>
+        <p><strong>Pošlji račun ni program za izdajanje računov.</strong> Namenjen je drugi strani procesa: prejetim računom, njihovemu zajemu, OCR ekstrakciji in dostavi v računovodski workflow.</p>
 
         <h2>2. Program za prejete račune in OCR</h2>
-        <p>Prejeti račun je treba najprej zajeti, prebrati, preveriti in pravilno usmeriti. Na strani <Link href="/ocr-racunov">OCR računov</Link> je podrobno opisano, kako Slikaj Račun iz PDF-ja ali fotografije prebere številko računa, dobavitelja, datume, DDV številko, IBAN, neto, DDV, bruto znesek in postavke.</p>
+        <p>Prejeti račun je treba najprej zajeti, prebrati, preveriti in pravilno usmeriti. Na strani <Link href="/ocr-racunov">OCR računov</Link> je podrobno opisano, kako Pošlji račun iz PDF-ja ali fotografije prebere številko računa, dobavitelja, datume, DDV številko, IBAN, neto, DDV, bruto znesek in postavke.</p>
         <p>Po ekstrakciji se podatki validirajo. Če je confidence dovolj visok in so ključna polja pravilna, je dokument lahko avtomatsko potrjen. Če nekaj ni dovolj zanesljivo, gre račun v pregled, kjer uporabnik vidi original in prebrane podatke drug ob drugem.</p>
 
         <h2>3. Program za račune ali aplikacija za skeniranje?</h2>
@@ -87,7 +87,7 @@ export default function ProgramiZaRacunePage() {
         <p>Pri spletnem računovodskem programu je ključno, kako prejeti dokument pride v sistem. Originalni PDF lahko pošljete na namenski uvozni email. Pri naprednejšem workflowu pa lahko potrjene podatke pripravite kot UBL 2.1, eSLOG 2.0 ali JSON za API. Več je opisano na strani <Link href="/integracije">integracija z računovodskim programom</Link>.</p>
 
         <h2>5. Program za računovodstvo pri več podjetjih</h2>
-        <p>Računovodski servis pogosto ne potrebuje novega računovodskega programa, ampak boljši vhodni proces. Slikaj Račun omogoča upravljanje več podjetij iz enega uporabniškega računa, ločeno usmerjanje dokumentov in množični zajem več računov naenkrat.</p>
+        <p>Računovodski servis pogosto ne potrebuje novega računovodskega programa, ampak boljši vhodni proces. Pošlji račun omogoča upravljanje več podjetij iz enega uporabniškega računa, ločeno usmerjanje dokumentov in množični zajem več računov naenkrat.</p>
 
         <h2>6. Minimax, Birokrat in Pantheon OCR</h2>
         <p>Za tri pogosto iskane sisteme imamo ločene praktične vodiče:</p>
@@ -102,7 +102,7 @@ export default function ProgramiZaRacunePage() {
 
         <div className="not-prose mt-12 rounded-2xl bg-slate-950 p-8 text-white">
           <h2 className="mb-3 text-2xl font-bold">Želite avtomatsko obdelati prejete račune?</h2>
-          <p className="mb-5 text-slate-300">Obdržite program za izdajanje računov, ki ga že uporabljate, Slikaj Račun pa uporabite za OCR, pregled in dostavo prejetih računov.</p>
+          <p className="mb-5 text-slate-300">Obdržite program za izdajanje računov, ki ga že uporabljate, Pošlji račun pa uporabite za OCR, pregled in dostavo prejetih računov.</p>
           <Link href="/ocr-racunov" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-slate-950">Poglej OCR računov <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </article>

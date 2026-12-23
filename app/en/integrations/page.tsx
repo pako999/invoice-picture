@@ -22,8 +22,8 @@ const integrations = [
 
 const faq = [
   ["What is an accounting software integration?", "It connects invoice capture and approved invoice data with the accounting workflow you already use. The delivery can be the original PDF by email, a UBL/eSLOG XML file or structured JSON through an API."],
-  ["Do I need to replace my accounting software?", "No. Slikaj Račun complements the system you already use for bookkeeping and invoicing."],
-  ["Does Slikaj Račun perform invoice OCR itself?", "Yes. With AI OCR enabled, Slikaj Račun extracts invoice fields from PDFs or images, validates key values and sends uncertain documents to review before structured delivery."],
+  ["Do I need to replace my accounting software?", "No. Pošlji račun complements the system you already use for bookkeeping and invoicing."],
+  ["Does Pošlji račun perform invoice OCR itself?", "Yes. With AI OCR enabled, Pošlji račun extracts invoice fields from PDFs or images, validates key values and sends uncertain documents to review before structured delivery."],
   ["Can accounting firms manage multiple companies?", "Yes. Higher plans support multiple companies under one user account with separate destinations and delivery settings."],
   ["Are UBL and eSLOG supported?", "Yes. Approved invoice data can be used in UBL 2.1 or eSLOG 2.0 XML workflows, as well as JSON API delivery."],
 ];
@@ -42,9 +42,9 @@ export default function Integrations() {
         <div className="mb-16 text-center">
           <Badge className="mb-4 border-0 bg-indigo-100 text-indigo-700 hover:bg-indigo-200">Accounting integrations</Badge>
           <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl">Invoice OCR and accounting software integrations in Slovenia</h1>
-          <p className="mx-auto mb-6 max-w-4xl text-xl text-slate-600">Slikaj Račun connects incoming invoice capture with your existing accounting process. Forward the original invoice to an import email, or extract and validate fields before structured delivery.</p>
+          <p className="mx-auto mb-6 max-w-4xl text-xl text-slate-600">Pošlji račun connects incoming invoice capture with your existing accounting process. Forward the original invoice to an import email, or extract and validate fields before structured delivery.</p>
           <div className="mx-auto max-w-3xl rounded-lg border border-blue-200 bg-blue-50 p-4 text-left">
-            <div className="flex gap-3"><AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" /><p className="text-sm text-blue-950"><strong>Flexible delivery:</strong> the exact import method depends on your accounting provider and plan. Slikaj Račun supports original-document email forwarding, UBL/eSLOG XML and JSON API workflows.</p></div>
+            <div className="flex gap-3"><AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" /><p className="text-sm text-blue-950"><strong>Flexible delivery:</strong> the exact import method depends on your accounting provider and plan. Pošlji račun supports original-document email forwarding, UBL/eSLOG XML and JSON API workflows.</p></div>
           </div>
         </div>
 
@@ -71,7 +71,7 @@ export default function Integrations() {
         <article className="prose prose-slate prose-lg mx-auto mt-16 max-w-4xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10 max-w-none">
           <h2>How an accounting integration works</h2>
           <p>The simplest workflow is email import: configure a destination for each company, then forward the original invoice PDF or image. For automation, the invoice can first go through <Link href="/en/invoice-ocr-slovenia">invoice OCR and data extraction</Link>.</p>
-          <p>After extraction, Slikaj Račun can validate totals, VAT, IBAN and other key fields. Low-confidence documents are moved to a review queue instead of being sent downstream blindly.</p>
+          <p>After extraction, Pošlji račun can validate totals, VAT, IBAN and other key fields. Low-confidence documents are moved to a review queue instead of being sent downstream blindly.</p>
 
           <h2>Three delivery models</h2>
           <h3>1. Original invoice by email</h3>

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "OCR računov in računovodske integracije",
-  description: "Integracija prejetih računov z računovodskim programom: OCR, email uvoz, UBL, eSLOG in API. Povežite Slikaj Račun z Minimax, Birokrat, Pantheon in SAOP.",
+  description: "Integracija prejetih računov z računovodskim programom: OCR, email uvoz, UBL, eSLOG in API. Povežite Pošlji račun z Minimax, Birokrat, Pantheon in SAOP.",
   slug: "integracije",
 });
 
@@ -20,9 +20,9 @@ const integrations = [
 ];
 
 const faq = [
-  { q: "Kaj pomeni integracija z računovodskim programom?", a: "Pomeni, da se dokument ali potrjeni podatki računa iz Slikaj Račun prenesejo v vaš obstoječi računovodski workflow. To je lahko email uvoz originalnega dokumenta, UBL/eSLOG datoteka ali API integracija." },
-  { q: "Ali moram zamenjati računovodski program?", a: "Ne. Slikaj Račun dopolnjuje obstoječi program. Za izdajo računov in knjiženje še naprej uporabljate sistem, ki ga že imate." },
-  { q: "Ali Slikaj Račun sam prebere podatke računa?", a: "Da. Pri AI OCR paketih sistem iz PDF-ja ali slike prebere ključne podatke računa, jih validira in dokument po potrebi pošlje v ročni pregled pred strukturirano dostavo." },
+  { q: "Kaj pomeni integracija z računovodskim programom?", a: "Pomeni, da se dokument ali potrjeni podatki računa iz Pošlji račun prenesejo v vaš obstoječi računovodski workflow. To je lahko email uvoz originalnega dokumenta, UBL/eSLOG datoteka ali API integracija." },
+  { q: "Ali moram zamenjati računovodski program?", a: "Ne. Pošlji račun dopolnjuje obstoječi program. Za izdajo računov in knjiženje še naprej uporabljate sistem, ki ga že imate." },
+  { q: "Ali Pošlji račun sam prebere podatke računa?", a: "Da. Pri AI OCR paketih sistem iz PDF-ja ali slike prebere ključne podatke računa, jih validira in dokument po potrebi pošlje v ročni pregled pred strukturirano dostavo." },
   { q: "Ali lahko računovodski servis uporablja več podjetij?", a: "Da. Višji paketi omogočajo upravljanje več podjetij iz enega uporabniškega računa in ločen način dostave za vsako podjetje." },
   { q: "Ali sta podprta UBL in eSLOG?", a: "Da. Potrjene podatke je mogoče pripraviti za strukturirano XML dostavo v UBL 2.1 ali eSLOG 2.0 workflowu, poleg JSON API načina." },
 ];
@@ -50,9 +50,9 @@ export default function Integracije() {
         <div className="mb-16 text-center">
           <Badge className="mb-4 border-0 bg-indigo-100 text-indigo-700 hover:bg-indigo-200">Računovodske integracije</Badge>
           <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl">Integracija z računovodskim programom in OCR računov</h1>
-          <p className="mx-auto mb-6 max-w-4xl text-xl text-slate-600">Slikaj Račun poveže zajem prejetega računa z vašim obstoječim računovodskim procesom. Originalni dokument lahko pošljete na uvozni email, pri AI OCR pa se podatki preberejo, preverijo in pripravijo za strukturirano dostavo.</p>
+          <p className="mx-auto mb-6 max-w-4xl text-xl text-slate-600">Pošlji račun poveže zajem prejetega računa z vašim obstoječim računovodskim procesom. Originalni dokument lahko pošljete na uvozni email, pri AI OCR pa se podatki preberejo, preverijo in pripravijo za strukturirano dostavo.</p>
           <div className="mx-auto max-w-3xl rounded-lg border border-blue-200 bg-blue-50 p-4 text-left">
-            <div className="flex gap-3"><AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" /><p className="text-sm text-blue-950"><strong>Pomembno:</strong> natančen način uvoza je odvisen od funkcij in paketa vašega računovodskega ponudnika. Slikaj Račun zato podpira več poti: originalni dokument po emailu, UBL/eSLOG XML ali JSON API.</p></div>
+            <div className="flex gap-3"><AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" /><p className="text-sm text-blue-950"><strong>Pomembno:</strong> natančen način uvoza je odvisen od funkcij in paketa vašega računovodskega ponudnika. Pošlji račun zato podpira več poti: originalni dokument po emailu, UBL/eSLOG XML ali JSON API.</p></div>
           </div>
         </div>
 
@@ -77,7 +77,7 @@ export default function Integracije() {
 
         <article className="mx-auto mt-16 max-w-4xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10 prose prose-slate prose-lg max-w-none">
           <h2>Kako deluje integracija računovodskega programa?</h2>
-          <p>Pri prejetih računih ni samo enega načina integracije. Najbolj enostaven je <strong>email uvoz</strong>: za podjetje nastavite ciljni naslov, Slikaj Račun pa dokument pošlje tja. To je primerno, kadar računovodski program ali servis že uporablja namenski uvozni email.</p>
+          <p>Pri prejetih računih ni samo enega načina integracije. Najbolj enostaven je <strong>email uvoz</strong>: za podjetje nastavite ciljni naslov, Pošlji račun pa dokument pošlje tja. To je primerno, kadar računovodski program ali servis že uporablja namenski uvozni email.</p>
           <p>Pri naprednejšem procesu lahko račun najprej obdela <Link href="/ocr-racunov">OCR računov</Link>. Sistem prebere ključna polja, preveri neto/DDV/bruto zneske, IBAN in druge podatke ter dokument po potrebi pošlje v ročni pregled.</p>
 
           <h2>Tri načini dostave prejetih računov</h2>

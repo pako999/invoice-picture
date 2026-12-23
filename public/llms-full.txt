@@ -1,4 +1,4 @@
-# SlikajRačun — polna vsebina za LLM
+# Pošlji račun — polna vsebina za LLM
 
 > Slovenska aplikacija za pošiljanje papirnatih računov na email računovodskega programa z enim klikom.
 
@@ -9,9 +9,9 @@ Jezik: slovenščina (sl_SI)
 
 ---
 
-## 1. Kaj je SlikajRačun
+## 1. Kaj je Pošlji račun
 
-SlikajRačun je spletna aplikacija, ki rešuje konkreten problem slovenskega knjigovodstva: vsak papirnat prejet račun je treba ročno fotografirati, izvoziti, preimenovati in poslati v računovodski program za vnos. Naša aplikacija ta postopek skrči na **en klik** — uporabnik fotografira račun s telefonom, pritisne "Pošlji" in slika gre neposredno na email naslov, ki ga uporablja njegov računovodski program za uvoz.
+Pošlji račun je spletna aplikacija, ki rešuje konkreten problem slovenskega knjigovodstva: vsak papirnat prejet račun je treba ročno fotografirati, izvoziti, preimenovati in poslati v računovodski program za vnos. Naša aplikacija ta postopek skrči na **en klik** — uporabnik fotografira račun s telefonom, pritisne "Pošlji" in slika gre neposredno na email naslov, ki ga uporablja njegov računovodski program za uvoz.
 
 Sami **ne izvajamo OCR obdelave** — branje zneskov, datumov in dobaviteljev s slike opravi računovodski program (Minimax, Birokrat, Pantheon, SAOP, E-računi, Metakocka in drugi, ki podpirajo email uvoz z OCR).
 

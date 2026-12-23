@@ -28,7 +28,7 @@ export function brandedEmail({
             <tr>
               <td style="background:linear-gradient(135deg,#0f172a,#1e3a8a);padding:24px 32px">
                 <a href="https://www.posljiracun.si" style="text-decoration:none">
-                  <img src="https://www.posljiracun.si/logo-dark.svg" width="200" height="50" alt="Slikaj Račun" style="display:block;width:200px;max-width:100%;height:auto;border:0">
+                  <img src="https://www.posljiracun.si/logo-dark.svg" width="200" height="50" alt="Pošlji račun" style="display:block;width:200px;max-width:100%;height:auto;border:0">
                 </a>
               </td>
             </tr>
@@ -49,7 +49,7 @@ export function brandedEmail({
                 <a href="mailto:info@posljiracun.si" style="color:#2563eb;text-decoration:none">info@posljiracun.si</a>
                 &nbsp;·&nbsp;
                 <a href="https://www.posljiracun.si" style="color:#2563eb;text-decoration:none">www.posljiracun.si</a>
-                <p style="margin:12px 0 0;color:#94a3b8">Sporočilo je bilo poslano samodejno prek storitve Slikaj Račun.</p>
+                <p style="margin:12px 0 0;color:#94a3b8">Sporočilo je bilo poslano samodejno prek storitve Pošlji račun.</p>
               </td>
             </tr>
           </table>
